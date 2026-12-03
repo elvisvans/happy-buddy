@@ -1,0 +1,7 @@
+Kitchen / Clothes / Street backgrounds composed from Kenney.nl CC0 packs:
+  Abstract Platformer  https://kenney.nl/assets/abstract-platformer
+  Furniture Kit        https://kenney.nl/assets/furniture-kit
+
+License: Creative Commons Zero (CC0)
+http://creativecommons.org/publicdomain/zero/1.0/
+Credit (Kenney / kenney.nl) is nice but not required.

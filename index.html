@@ -1,25 +1,587 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#b8e0d2">
-  <title>Chacha's Happy Buddy</title>
-  <style>
-    html,body { margin:0; min-height:100%; font-family: system-ui, sans-serif; background:#b8e0d2; color:#2b2b2b; }
-    .wrap { min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1.25rem; text-align:center; }
-    h1 { font-size:1.8rem; line-height:1.25; margin:0 0 .5rem; }
-    p { margin:.35rem 0 1.2rem; opacity:.85; }
-    a.play { display:inline-block; padding:1rem 1.6rem; border-radius:999px; background:#fff; color:#222; font-weight:800; text-decoration:none; box-shadow:0 6px 0 rgba(0,0,0,.08); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <p>給小朋友</p>
-    <h1>Chacha's Happy Buddy</h1>
-    <p>用 Safari 打開，再加入主畫面最穩</p>
-    <a class="play" href="https://elvisvans.github.io/ccgame/">開始玩</a>
-  </div>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#b8e0d2">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Learn English with cute animal friends. Play and practice for ages 3+.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Happy Buddy">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="application-name" content="Happy Buddy">
+    <title>Chacha's Happy Buddy</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="ios-ready">
+    <div class="app" id="app">
+      <audio id="bg-music" loop preload="auto" playsinline webkit-playsinline></audio>
+
+      <!-- Title / mode select -->
+      <section class="screen screen-title active" id="screen-title" aria-label="Title">
+        <div class="title-bg" aria-hidden="true"></div>
+        <div class="title-content">
+          <p class="title-kicker">For little helpers</p>
+          <h1>Chacha's<br>Happy Buddy</h1>
+          <button class="buddy-preview buddy-tap-btn" id="title-buddy" type="button" aria-label="Say hello to your buddy">
+            <img class="animal-art bounce-soft" src="assets/animals/bunny.svg" alt="" width="160" height="160">
+          </button>
+          <p class="title-tagline">Pick a mode to start!</p>
+          <p class="streak-line" id="streak-line">⭐ First play today</p>
+          <div class="mode-grid" id="mode-grid" role="group" aria-label="Game mode">
+            <button class="mode-card mode-card-play" type="button" id="btn-mode-play" data-mode="play">
+              <span class="mode-emoji" aria-hidden="true">🏆</span>
+              <span class="mode-name">Play</span>
+              <span class="mode-desc" id="play-mode-desc">10 questions · score bar</span>
+            </button>
+            <button class="mode-card mode-card-practice" type="button" id="btn-mode-practice" data-mode="practice">
+              <span class="mode-emoji" aria-hidden="true">🌈</span>
+              <span class="mode-name">Practice</span>
+              <span class="mode-desc">Free play · no limit</span>
+            </button>
+            <button class="mode-card mode-card-find" type="button" id="btn-mode-find" data-mode="find">
+              <span class="mode-emoji" aria-hidden="true">🔍</span>
+              <span class="mode-name">Find</span>
+              <span class="mode-desc" id="find-mode-desc">10 questions · find in room</span>
+            </button>
+          </div>
+          <div class="mini-mode-row" role="group" aria-label="Extra modes">
+            <button class="mode-card mode-card-mini mode-card-memory" type="button" id="btn-mode-memory">
+              <span class="mode-emoji" aria-hidden="true">🃏</span>
+              <span class="mode-name">Memory</span>
+              <span class="mode-desc">Match picture pairs</span>
+            </button>
+            <button class="mode-card mode-card-mini mode-card-talk" type="button" id="btn-mode-talk">
+              <span class="mode-emoji" aria-hidden="true">🗣️</span>
+              <span class="mode-name">Tap &amp; Talk</span>
+              <span class="mode-desc">Picture dictionary</span>
+            </button>
+          </div>
+          <div class="collect-row">
+            <button class="btn btn-secondary btn-stickers" type="button" id="btn-stickers">
+              <span aria-hidden="true">📒</span>
+              <span>Stickers</span>
+              <span class="sticker-progress" id="sticker-progress-title">0/29</span>
+            </button>
+            <button class="btn btn-secondary btn-music-lib" type="button" id="btn-music-lib">
+              <span aria-hidden="true">🎵</span>
+              <span>Songs</span>
+              <span class="sticker-progress" id="music-progress-title">0/8</span>
+            </button>
+          </div>
+          <div class="title-tools">
+            <button class="btn btn-ghost btn-music" type="button" id="btn-music" aria-pressed="false">
+              <span class="music-icon" aria-hidden="true">♪</span>
+              <span>Music</span>
+              <span class="music-track" id="music-label"></span>
+            </button>
+            <button class="btn btn-ghost btn-lang" type="button" id="btn-lang" aria-label="Language">
+              <span aria-hidden="true">文</span>
+              <span id="lang-label">EN / 中文</span>
+            </button>
+            <button class="btn btn-ghost btn-settings" type="button" id="btn-settings" aria-label="Settings">
+              <span aria-hidden="true">⚙️</span>
+              <span>Settings</span>
+            </button>
+          </div>
+          <p class="credit-line" id="settings-summary">Play 10 · unlock at 8+</p>
+        </div>
+      </section>
+
+      <!-- Animal pick -->
+      <section class="screen screen-pick" id="screen-pick" aria-label="Choose a friend" hidden>
+        <div class="pick-bg" aria-hidden="true"></div>
+        <div class="pick-content">
+          <button class="btn btn-icon pick-back" type="button" id="btn-pick-back" aria-label="Back">←</button>
+          <h2 class="pick-title">Who is your buddy?</h2>
+          <p class="pick-sub" id="pick-sub">Tap one friend</p>
+          <div class="animal-grid" id="animal-grid" role="group" aria-label="Animals">
+            <button class="animal-card" type="button" data-animal="bunny" aria-label="Bunny">
+              <img class="animal-art" src="assets/animals/bunny.svg" alt="" width="120" height="120">
+              <span class="animal-name">Bunny</span>
+            </button>
+            <button class="animal-card" type="button" data-animal="cat" aria-label="Cat">
+              <img class="animal-art" src="assets/animals/cat.svg" alt="" width="120" height="120">
+              <span class="animal-name">Cat</span>
+            </button>
+            <button class="animal-card" type="button" data-animal="dog" aria-label="Dog">
+              <img class="animal-art" src="assets/animals/dog.svg" alt="" width="120" height="120">
+              <span class="animal-name">Dog</span>
+            </button>
+            <button class="animal-card" type="button" data-animal="dino" aria-label="Axolotl">
+              <img class="animal-art" src="assets/animals/axolotl.jpg" alt="" width="120" height="120">
+              <span class="animal-name">Axolotl</span>
+            </button>
+            <button class="animal-card" type="button" data-animal="shark" aria-label="Baby Shark">
+              <img class="animal-art" src="assets/animals/shark.svg" alt="" width="120" height="120">
+              <span class="animal-name">Baby Shark</span>
+            </button>
+            <button class="animal-card" type="button" data-animal="bear" aria-label="Bear">
+              <img class="animal-art" src="assets/animals/bear.svg" alt="" width="120" height="120">
+              <span class="animal-name">Bear</span>
+            </button>
+            <button class="animal-card" type="button" data-animal="pig" aria-label="Pig">
+              <img class="animal-art" src="assets/animals/pig.svg" alt="" width="120" height="120">
+              <span class="animal-name">Pig</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category pick -->
+      <section class="screen screen-category" id="screen-category" aria-label="Choose category" hidden>
+        <div class="pick-bg" aria-hidden="true"></div>
+        <div class="pick-content">
+          <button class="btn btn-icon pick-back" type="button" id="btn-category-back" aria-label="Back">←</button>
+          <h2 class="pick-title">Pick a topic</h2>
+          <p class="pick-sub">What do you want to learn?</p>
+          <div class="category-grid" id="category-grid" role="group" aria-label="Question categories">
+            <button class="category-card" type="button" data-category="all" aria-label="All">
+              <span class="category-emoji" aria-hidden="true">✨</span>
+              <span class="category-name">All</span>
+            </button>
+            <button class="category-card" type="button" data-category="food" aria-label="Food">
+              <span class="category-emoji" aria-hidden="true">🍎</span>
+              <span class="category-name">Food</span>
+            </button>
+            <button class="category-card" type="button" data-category="feelings" aria-label="Feelings">
+              <span class="category-emoji" aria-hidden="true">😊</span>
+              <span class="category-name">Feelings</span>
+            </button>
+            <button class="category-card" type="button" data-category="home" aria-label="Home">
+              <span class="category-emoji" aria-hidden="true">🏠</span>
+              <span class="category-name">Home</span>
+            </button>
+            <button class="category-card" type="button" data-category="playground" aria-label="Playground">
+              <span class="category-emoji" aria-hidden="true">🎠</span>
+              <span class="category-name">Playground</span>
+            </button>
+            <button class="category-card" type="button" data-category="treats" aria-label="Animal treats">
+              <span class="category-emoji" aria-hidden="true">🦴</span>
+              <span class="category-name">Animal treats</span>
+            </button>
+            <button class="category-card" type="button" data-category="clothes" aria-label="Clothes">
+              <span class="category-emoji" aria-hidden="true">👕</span>
+              <span class="category-name">Clothes</span>
+            </button>
+            <button class="category-card" type="button" data-category="colors" aria-label="Colors">
+              <span class="category-emoji" aria-hidden="true">🎨</span>
+              <span class="category-name">Colors</span>
+            </button>
+            <button class="category-card" type="button" data-category="numbers" aria-label="Numbers">
+              <span class="category-emoji" aria-hidden="true">🔢</span>
+              <span class="category-name">Numbers</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene pick (Find mode) -->
+      <section class="screen screen-scene" id="screen-scene" aria-label="Choose a room" hidden>
+        <div class="pick-bg" aria-hidden="true"></div>
+        <div class="pick-content">
+          <button class="btn btn-icon pick-back" type="button" id="btn-scene-back" aria-label="Back">←</button>
+          <h2 class="pick-title">Where to look?</h2>
+          <p class="pick-sub">Tap a room</p>
+          <div class="category-grid scene-grid" id="scene-grid" role="group" aria-label="Rooms">
+            <button class="category-card" type="button" data-scene="home" aria-label="Home">
+              <span class="category-emoji" aria-hidden="true">🏠</span>
+              <span class="category-name">Home</span>
+            </button>
+            <button class="category-card" type="button" data-scene="playground" aria-label="Playground">
+              <span class="category-emoji" aria-hidden="true">🎠</span>
+              <span class="category-name">Playground</span>
+            </button>
+            <button class="category-card" type="button" data-scene="kitchen" aria-label="Kitchen">
+              <span class="category-emoji" aria-hidden="true">🍳</span>
+              <span class="category-name">Kitchen</span>
+            </button>
+            <button class="category-card" type="button" data-scene="closet" aria-label="Closet">
+              <span class="category-emoji" aria-hidden="true">👗</span>
+              <span class="category-name">Closet</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level pick -->
+      <section class="screen screen-level" id="screen-level" aria-label="Choose level" hidden>
+        <div class="pick-bg" aria-hidden="true"></div>
+        <div class="pick-content">
+          <button class="btn btn-icon pick-back" type="button" id="btn-level-back" aria-label="Back">←</button>
+          <h2 class="pick-title">Pick a level</h2>
+          <p class="pick-sub" id="level-sub">How many choices?</p>
+          <div class="level-grid level-grid-3" id="level-grid" role="group" aria-label="Levels">
+            <button class="level-card" type="button" data-level="1" aria-label="Easy, two choices">
+              <span class="level-num">1</span>
+              <span class="level-name">Easy</span>
+              <span class="level-desc">2 choices</span>
+              <span class="level-dots" aria-hidden="true">● ●</span>
+            </button>
+            <button class="level-card level-card-hot" type="button" data-level="2" aria-label="Level 2, three choices">
+              <span class="level-num">2</span>
+              <span class="level-name">Level 2</span>
+              <span class="level-desc">3 choices</span>
+              <span class="level-dots" aria-hidden="true">● ● ●</span>
+            </button>
+            <button class="level-card level-card-adv" type="button" data-level="3" aria-label="Advanced, four choices">
+              <span class="level-num">3</span>
+              <span class="level-name">Advanced</span>
+              <span class="level-desc">4 choices + hard</span>
+              <span class="level-dots" aria-hidden="true">● ● ● ●</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Play -->
+      <section class="screen screen-play" id="screen-play" aria-label="Play" hidden>
+        <header class="play-top">
+          <button class="btn btn-icon" type="button" id="btn-home" aria-label="Go home">⌂</button>
+          <div class="hud-center">
+            <div class="hud-meta">
+              <span class="mode-chip" id="mode-chip">Play</span>
+              <span class="level-chip" id="level-chip">Easy</span>
+              <span class="level-chip category-chip" id="category-chip">All</span>
+            </div>
+            <!-- Play mode: 10-slot right/wrong bar -->
+            <div class="result-bar-wrap" id="result-bar-wrap" hidden>
+              <div class="result-bar" id="result-bar" aria-label="Question results"></div>
+              <p class="result-count" id="result-count">0 / 10</p>
+            </div>
+            <!-- Practice mode: free counter -->
+            <div class="practice-hud" id="practice-hud" hidden>
+              <span class="practice-label">Practice</span>
+              <strong id="practice-count">0</strong>
+              <span class="practice-ok" id="practice-ok">✓ 0</span>
+            </div>
+          </div>
+          <button class="btn btn-icon" type="button" id="btn-music-play" aria-label="Toggle music" aria-pressed="false">♪</button>
+        </header>
+
+        <div class="practice-tools" id="practice-tools" hidden>
+          <button class="btn btn-mini" type="button" id="btn-prac-animal">Friend</button>
+          <button class="btn btn-mini" type="button" id="btn-prac-category">Topic</button>
+          <button class="btn btn-mini" type="button" id="btn-prac-level">Level</button>
+        </div>
+
+        <div class="room">
+          <div class="room-floor" aria-hidden="true"></div>
+          <div class="room-props" aria-hidden="true">
+            <div class="prop pillow"></div>
+            <div class="prop bowl"></div>
+          </div>
+
+          <div class="find-scene" id="find-scene" hidden>
+            <div class="find-chrome" aria-hidden="true">
+              <span class="find-window"></span>
+              <span class="find-rug"></span>
+              <span class="find-table"></span>
+              <span class="find-sun"></span>
+              <span class="find-fence"></span>
+            </div>
+            <img class="find-room-bg" id="find-room-bg" alt="" hidden draggable="false">
+            <div class="find-props" id="find-props" role="group" aria-label="Find items"></div>
+          </div>
+
+          <div class="buddy-stage">
+            <div class="buddy idle-bob" id="buddy" data-feeling="happy" data-animal="bunny" role="button" tabindex="0" aria-label="Say hello to buddy">
+              <div class="animal-wrap" id="buddy-wrap">
+                <img class="animal-art animal-main" id="buddy-img" src="assets/animals/bunny.svg" alt="Buddy" width="200" height="200">
+                <img class="feeling-badge" id="feeling-badge" src="assets/items/happy.svg" alt="" width="40" height="40" aria-hidden="true">
+                <span class="zzz-float" id="zzz-float" aria-hidden="true">z z</span>
+                <div class="motion-fx" id="motion-fx" aria-hidden="true"></div>
+              </div>
+              <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+            </div>
+            <p class="feeling-chip" id="feeling-chip">happy</p>
+          </div>
+
+          <div class="prompt-bar">
+            <button class="btn btn-sound" type="button" id="btn-say" aria-label="Say again">
+              <span aria-hidden="true">🔊</span>
+            </button>
+            <p class="prompt-text" id="prompt-text">Bunny is happy!</p>
+          </div>
+        </div>
+
+        <div class="choices" id="choices" role="group" aria-label="Choices">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <!-- Celebrate -->
+      <section class="screen screen-celebrate" id="screen-celebrate" aria-label="Celebration" hidden>
+        <div class="celebrate-bg" aria-hidden="true"></div>
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+        <div class="celebrate-content">
+          <img class="animal-art animal-celebrate bounce-soft" id="celebrate-buddy" src="assets/animals/bunny.svg" alt="" width="180" height="180">
+          <h2 id="celebrate-title">All done!</h2>
+          <div class="score-summary" id="score-summary" hidden>
+            <div class="result-bar result-bar-final" id="result-bar-final" aria-hidden="true"></div>
+            <p class="score-line" id="score-line">10 / 10</p>
+          </div>
+          <div class="sticker-unlock-banner" id="sticker-unlock-banner" hidden>
+            <p class="sticker-unlock-label" id="sticker-unlock-label">New sticker!</p>
+            <div class="sticker-unlock-preview" id="sticker-unlock-preview"></div>
+            <p class="sticker-unlock-name" id="sticker-unlock-name"></p>
+          </div>
+          <p id="celebrate-msg">You're a great friend!</p>
+          <div class="celebrate-actions">
+            <button class="btn btn-primary btn-xl" type="button" id="btn-again">Play again</button>
+            <button class="btn btn-secondary" type="button" id="btn-celebrate-stickers">Stickers</button>
+            <button class="btn btn-secondary" type="button" id="btn-celebrate-music">Songs</button>
+            <button class="btn btn-secondary" type="button" id="btn-switch">New friend</button>
+            <button class="btn btn-ghost" type="button" id="btn-bye">Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticker wall / book -->
+      <section class="screen screen-stickers" id="screen-stickers" aria-label="Sticker book" hidden>
+        <div class="sticker-book-bg" aria-hidden="true"></div>
+        <div class="sticker-book">
+          <header class="sticker-book-top">
+            <button class="btn btn-icon" type="button" id="btn-stickers-back" aria-label="Back">←</button>
+            <div class="sticker-book-heading">
+              <h2 id="sticker-book-title">Sticker book</h2>
+              <p class="sticker-book-sub" id="sticker-book-sub">Play mode · prize unlock</p>
+            </div>
+            <div class="sticker-book-actions">
+              <span class="sticker-progress-chip" id="sticker-progress-chip">0/29</span>
+              <button class="btn-reset-stickers" type="button" id="btn-reset-stickers" aria-label="Reset stickers" title="Reset stickers">↺</button>
+            </div>
+          </header>
+
+          <div class="sticker-grid" id="sticker-grid" aria-label="Stickers"></div>
+
+          <p class="sticker-hint" id="sticker-hint">Get enough correct in Play or Find to unlock a sticker!</p>
+        </div>
+
+        <!-- Full sticker viewer -->
+        <div class="sticker-viewer" id="sticker-viewer" hidden>
+          <button class="btn btn-icon sticker-viewer-back" type="button" id="btn-sticker-viewer-back" aria-label="Back">←</button>
+          <div class="sticker-viewer-card">
+            <img class="sticker-viewer-img" id="sticker-viewer-img" alt="" src="">
+            <p class="sticker-viewer-name" id="sticker-viewer-name"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="screen screen-settings" id="screen-settings" aria-label="Settings" hidden>
+        <div class="settings-bg" aria-hidden="true"></div>
+        <div class="settings-panel">
+          <header class="sticker-book-top">
+            <button class="btn btn-icon" type="button" id="btn-settings-back" aria-label="Back">←</button>
+            <div class="sticker-book-heading">
+              <h2>Settings</h2>
+              <p class="sticker-book-sub">For grown-ups</p>
+            </div>
+            <span class="sticker-progress-chip" aria-hidden="true">⚙️</span>
+          </header>
+
+          <div class="settings-block">
+            <h3 class="settings-label">Play length</h3>
+            <div class="settings-options" id="opt-play-length" role="group" aria-label="Play length">
+              <button class="settings-chip" type="button" data-questions="5">5 questions</button>
+              <button class="settings-chip active" type="button" data-questions="10">10 questions</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <h3 class="settings-label">Prize unlock</h3>
+            <p class="settings-note" id="unlock-note">Need this many correct in one Play or Find run</p>
+            <div class="settings-options" id="opt-unlock-min" role="group" aria-label="Unlock minimum">
+              <button class="settings-chip" type="button" data-unlock="5">5 correct</button>
+              <button class="settings-chip active" type="button" data-unlock="8">8 correct</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <h3 class="settings-label">Language</h3>
+            <p class="settings-note">Voice and words for Chacha</p>
+            <div class="settings-options" id="opt-lang" role="group" aria-label="Language">
+              <button class="settings-chip active" type="button" data-lang="en">English</button>
+              <button class="settings-chip" type="button" data-lang="zh">中文</button>
+              <button class="settings-chip" type="button" data-lang="both">EN + 中文</button>
+            </div>
+          </div>
+          <div class="settings-block">
+            <h3 class="settings-label">Speak style</h3>
+            <p class="settings-note">Full sentence, or just the word</p>
+            <div class="settings-options" id="opt-speak-style" role="group" aria-label="Speak style">
+              <button class="settings-chip active" type="button" data-speak="sentence">Sentence</button>
+              <button class="settings-chip" type="button" data-speak="word">Word only</button>
+            </div>
+          </div>
+          <div class="settings-block">
+            <h3 class="settings-label">Voice style</h3>
+            <p class="settings-note">Big pitch difference — tap each one to hear</p>
+            <div class="settings-options settings-options-voice" id="opt-voice-style" role="group" aria-label="Voice style">
+              <button class="settings-chip active" type="button" data-voice="kid">Kid girl ★</button>
+              <button class="settings-chip" type="button" data-voice="high">High pitch</button>
+              <button class="settings-chip" type="button" data-voice="soft">Soft lady</button>
+              <button class="settings-chip" type="button" data-voice="default">Normal</button>
+            </div>
+            <button class="btn btn-secondary btn-voice-test" type="button" id="btn-voice-test">▶ Test current voice</button>
+            <p class="settings-voice-name" id="settings-voice-name">Voice: auto</p>
+          </div>
+
+          <div class="settings-block">
+            <h3 class="settings-label">Pick a real voice</h3>
+            <p class="settings-note" id="voice-list-count">Loads voices from this phone / computer</p>
+            <div class="voice-list" id="voice-list" role="listbox" aria-label="Device voices"></div>
+            <p class="settings-note">Tip: on Windows try <strong>Zira</strong> or <strong>Jenny</strong>. On iPad try a female Siri English voice.</p>
+          </div>
+
+          <div class="settings-block" id="progress-block">
+            <h3 class="settings-label">Chacha's progress</h3>
+            <p class="settings-note" id="progress-summary">Play a few rounds to see word progress here.</p>
+            <div class="progress-group" id="progress-tricky-wrap" hidden>
+              <p class="progress-sublabel">Needs practice (shown more often)</p>
+              <div class="progress-chips" id="progress-tricky"></div>
+            </div>
+            <div class="progress-group" id="progress-mastered-wrap" hidden>
+              <p class="progress-sublabel">Strong words</p>
+              <div class="progress-chips" id="progress-mastered"></div>
+            </div>
+            <button class="btn btn-secondary btn-voice-test" type="button" id="btn-reset-progress">Reset word progress</button>
+          </div>
+
+          <div class="settings-block" id="voice-clips-block">
+            <h3 class="settings-label">Parent praise voice</h3>
+            <p class="settings-note" id="record-note">Record short praise clips (like "Chacha 好棒!") to play when she gets an answer right.</p>
+            <div class="settings-options" id="opt-parent-voice" role="group" aria-label="Use parent voice">
+              <button class="settings-chip active" type="button" data-pvoice="on">Use my clips</button>
+              <button class="settings-chip" type="button" data-pvoice="off">TTS only</button>
+            </div>
+            <div class="record-controls">
+              <button class="btn btn-primary btn-record" type="button" id="btn-record-clip">🎙️ Hold or tap to record</button>
+              <p class="settings-note record-status" id="record-status"></p>
+            </div>
+            <div class="voice-clips-list" id="voice-clips-list"></div>
+          </div>
+
+          <div class="settings-block">
+            <h3 class="settings-label">Parent lock</h3>
+            <p class="settings-note">Reset buttons always ask grown-ups to tap 1-2-3. Optionally lock Settings too.</p>
+            <div class="settings-options" id="opt-parent-gate" role="group" aria-label="Lock settings">
+              <button class="settings-chip active" type="button" data-gate="on">Lock Settings</button>
+              <button class="settings-chip" type="button" data-gate="off">Open freely</button>
+            </div>
+          </div>
+
+          <p class="settings-foot">Saved on this device</p>
+        </div>
+      </section>
+
+      <!-- Memory Match -->
+      <section class="screen screen-memory" id="screen-memory" aria-label="Memory match" hidden>
+        <div class="sticker-book-bg" aria-hidden="true"></div>
+        <div class="memory-wrap">
+          <header class="sticker-book-top">
+            <button class="btn btn-icon" type="button" id="btn-memory-back" aria-label="Back">←</button>
+            <div class="sticker-book-heading">
+              <h2 id="memory-title">Memory Match</h2>
+              <p class="sticker-book-sub" id="memory-sub">Tap two cards to find pairs!</p>
+            </div>
+            <div class="sticker-book-actions">
+              <span class="sticker-progress-chip" id="memory-progress-chip">0/2</span>
+              <button class="btn-reset-stickers" type="button" id="btn-memory-restart" aria-label="New board" title="New board">↻</button>
+            </div>
+          </header>
+          <div class="memory-size-bar" id="memory-size-bar" role="group" aria-label="Board size">
+            <button class="settings-chip active" type="button" data-pairs="2">Easy · 2 pairs</button>
+            <button class="settings-chip" type="button" data-pairs="3">Medium · 3 pairs</button>
+            <button class="settings-chip" type="button" data-pairs="6">Big · 6 pairs</button>
+          </div>
+          <div class="memory-grid" id="memory-grid" role="group" aria-label="Memory cards"></div>
+          <p class="sticker-hint" id="memory-hint">Medium &amp; Big boards unlock a sticker or song!</p>
+        </div>
+      </section>
+
+      <!-- Tap & Talk (Picture Dictionary) -->
+      <section class="screen screen-talk" id="screen-talk" aria-label="Tap and Talk" hidden>
+        <div class="sticker-book-bg" aria-hidden="true"></div>
+        <div class="talk-wrap">
+          <header class="sticker-book-top">
+            <button class="btn btn-icon" type="button" id="btn-talk-back" aria-label="Back">←</button>
+            <div class="sticker-book-heading">
+              <h2 id="talk-title">Tap &amp; Talk</h2>
+              <p class="sticker-book-sub" id="talk-sub">Tap any picture to hear the word</p>
+            </div>
+            <button class="btn btn-ghost btn-talk-lang" type="button" id="btn-talk-lang" aria-label="Switch language">EN</button>
+          </header>
+          <div class="talk-tabs" id="talk-tabs" role="tablist" aria-label="Topics">
+            <button class="talk-tab active" type="button" data-talk-cat="animals">🐾 Animals</button>
+            <button class="talk-tab" type="button" data-talk-cat="food">🍎 Food</button>
+            <button class="talk-tab" type="button" data-talk-cat="clothes">👕 Clothes</button>
+            <button class="talk-tab" type="button" data-talk-cat="home">🏠 Home</button>
+            <button class="talk-tab" type="button" data-talk-cat="outdoor">🎠 Outdoor</button>
+            <button class="talk-tab" type="button" data-talk-cat="colors">🎨 Colors</button>
+            <button class="talk-tab" type="button" data-talk-cat="numbers">🔢 Numbers</button>
+          </div>
+          <div class="talk-grid" id="talk-grid" aria-label="Words"></div>
+        </div>
+      </section>
+
+      <!-- Music library -->
+      <section class="screen screen-music" id="screen-music" aria-label="Song book" hidden>
+        <div class="sticker-book-bg music-lib-bg" aria-hidden="true"></div>
+        <div class="sticker-book music-book">
+          <header class="sticker-book-top">
+            <button class="btn btn-icon" type="button" id="btn-music-back" aria-label="Back">←</button>
+            <div class="sticker-book-heading">
+              <h2>Song book</h2>
+              <p class="sticker-book-sub">Play mode · prize unlock</p>
+            </div>
+            <div class="sticker-book-actions">
+              <span class="sticker-progress-chip" id="music-progress-chip">0/8</span>
+              <button class="btn-reset-stickers" type="button" id="btn-reset-music" aria-label="Reset songs" title="Reset songs">↺</button>
+            </div>
+          </header>
+          <p class="music-section-label">Background music</p>
+          <div class="music-list" id="music-list-free"></div>
+          <p class="music-section-label">Unlock songs</p>
+          <div class="music-list" id="music-list-unlock"></div>
+          <p class="sticker-hint" id="music-hint">Play for a prize — sometimes a song, sometimes a sticker!</p>
+        </div>
+      </section>
+
+      <!-- Parent Gate Modal -->
+      <div class="parent-gate" id="parent-gate" hidden role="dialog" aria-modal="true" aria-labelledby="parent-gate-title">
+        <div class="parent-gate-card">
+          <p class="parent-gate-kicker">🔒 Grown-ups only</p>
+          <h3 id="parent-gate-title">Tap 1 → 2 → 3 in order</h3>
+          <p class="parent-gate-msg" id="parent-gate-msg">To continue, tap the numbers from 1 to 3.</p>
+          <div class="parent-gate-dots" id="parent-gate-dots" aria-hidden="true">
+            <span class="pg-dot">1</span>
+            <span class="pg-dot">2</span>
+            <span class="pg-dot">3</span>
+          </div>
+          <div class="parent-gate-btns" id="parent-gate-btns"></div>
+          <button class="btn btn-ghost parent-gate-cancel" type="button" id="btn-parent-gate-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
 </html>
