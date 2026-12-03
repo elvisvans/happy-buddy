@@ -1,5 +1,5 @@
 /* Happy Buddy service worker — offline cache for iPad / PWA */
-const CACHE = "happy-buddy-v12";
+const CACHE = "happy-buddy-v13";
 const CORE = [
   "./",
   "./index.html",
@@ -17,11 +17,12 @@ const CORE = [
   "./assets/animals/shark.svg",
   "./assets/animals/bear.svg",
   "./assets/animals/pig.svg",
-  "./assets/rooms/kitchen.png",
-  "./assets/rooms/closet.png",
-  "./assets/rooms/street.png",
-  "./assets/rooms/home.svg",
-  "./assets/rooms/playground.svg",
+  "./assets/rooms/find-home.svg",
+  "./assets/rooms/find-playground.svg",
+  "./assets/rooms/find-kitchen.svg",
+  "./assets/rooms/find-closet.svg",
+  "./assets/rooms/find-street.svg",
+  "./assets/rooms/find-picnic.svg",
   "./assets/music/01.%20Bgm%2050on.mp3",
   "./assets/music/03.%20Ad%2006%20An%20Inst.mp3",
   "./assets/music/03.%20Bgm%20Block.mp3",

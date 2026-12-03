@@ -24,57 +24,96 @@
       id: "home",
       label: "Home",
       labelZh: "家里",
+      bg: "assets/rooms/find-home.svg",
       props: [
-        { id: "bed", x: 3, y: 40, w: 24, h: 26 },
-        { id: "door", x: 78, y: 6, w: 18, h: 38 },
-        { id: "chair", x: 66, y: 50, w: 16, h: 20 },
-        { id: "lamp", x: 28, y: 36, w: 14, h: 18 },
-        { id: "apple", x: 46, y: 38, w: 12, h: 14 },
-        { id: "ball", x: 16, y: 68, w: 12, h: 14 },
+        { id: "clock", row: 1 },
+        { id: "lamp", row: 1 },
+        { id: "book", row: 1 },
+        { id: "door", row: 1 },
+        { id: "bed", row: 2 },
+        { id: "chair", row: 2 },
+        { id: "toy", row: 2 },
+        { id: "ball", row: 2 },
       ],
     },
     playground: {
       id: "playground",
       label: "Playground",
       labelZh: "游乐场",
+      bg: "assets/rooms/find-playground.svg",
       props: [
-        { id: "tree", x: 1, y: 20, w: 22, h: 42 },
-        { id: "slide", x: 26, y: 36, w: 24, h: 30 },
-        { id: "swing", x: 54, y: 24, w: 22, h: 34 },
-        { id: "flower", x: 6, y: 70, w: 12, h: 14 },
-        { id: "ball", x: 34, y: 70, w: 12, h: 14 },
-        { id: "hat", x: 76, y: 56, w: 16, h: 16 },
+        { id: "sun", row: 1 },
+        { id: "tree", row: 1 },
+        { id: "carousel", row: 1 },
+        { id: "swing", row: 1 },
+        { id: "slide", row: 2 },
+        { id: "flower", row: 2 },
+        { id: "ball", row: 2 },
+        { id: "bike", row: 2 },
       ],
     },
     kitchen: {
       id: "kitchen",
       label: "Kitchen",
       labelZh: "厨房",
-      bg: "assets/rooms/kitchen.png",
+      bg: "assets/rooms/find-kitchen.svg",
       props: [
-        { id: "apple", x: 19, y: 31, w: 13, h: 16 },
-        { id: "banana", x: 34, y: 31, w: 13, h: 16 },
-        { id: "milk", x: 52, y: 29, w: 13, h: 18 },
-        { id: "cookie", x: 67, y: 32, w: 13, h: 15 },
-        { id: "cup", x: 81, y: 33, w: 12, h: 15 },
-        { id: "cake", x: 23, y: 65, w: 15, h: 17 },
-        { id: "fish", x: 66, y: 66, w: 15, h: 16 },
+        { id: "apple", row: 1 },
+        { id: "banana", row: 1 },
+        { id: "milk", row: 1 },
+        { id: "cup", row: 1 },
+        { id: "cookie", row: 2 },
+        { id: "cake", row: 2 },
+        { id: "bread", row: 2 },
+        { id: "juice", row: 2 },
       ],
     },
     closet: {
       id: "closet",
       label: "Closet",
       labelZh: "衣柜间",
-      bg: "assets/rooms/closet.png",
+      bg: "assets/rooms/find-closet.svg",
       props: [
-        { id: "dress", x: 7, y: 34, w: 14, h: 18 },
-        { id: "shirt", x: 21, y: 34, w: 13, h: 16 },
-        { id: "hat", x: 36, y: 21, w: 13, h: 15 },
-        { id: "coat", x: 36, y: 42, w: 14, h: 18 },
-        { id: "socks", x: 56, y: 45, w: 13, h: 15 },
-        { id: "glasses", x: 76, y: 21, w: 13, h: 14 },
-        { id: "scarf", x: 80, y: 46, w: 13, h: 16 },
-        { id: "shoes", x: 16, y: 66, w: 15, h: 16 },
+        { id: "hat", row: 1 },
+        { id: "glasses", row: 1 },
+        { id: "dress", row: 1 },
+        { id: "shirt", row: 1 },
+        { id: "coat", row: 2 },
+        { id: "scarf", row: 2 },
+        { id: "socks", row: 2 },
+        { id: "shoes", row: 2 },
+      ],
+    },
+    street: {
+      id: "street",
+      label: "Street",
+      labelZh: "街道",
+      bg: "assets/rooms/find-street.svg",
+      props: [
+        { id: "plane", row: 1 },
+        { id: "helicopter", row: 1 },
+        { id: "sun", row: 1 },
+        { id: "cloud", row: 1 },
+        { id: "car", row: 2 },
+        { id: "bus", row: 2 },
+        { id: "truck", row: 2 },
+        { id: "taxi", row: 2 },
+      ],
+    },
+    picnic: {
+      id: "picnic",
+      label: "Picnic",
+      labelZh: "野餐",
+      bg: "assets/rooms/find-picnic.svg",
+      props: [
+        { id: "watermelon", row: 1 },
+        { id: "strawberry", row: 1 },
+        { id: "grape", row: 1 },
+        { id: "orange", row: 1 },
+        { id: "pear", row: 2 },
+        { id: "pizza", row: 2 },
+        { id: "ice-cream", row: 2 },
+        { id: "gift", row: 2 },
       ],
     },
   };
@@ -82,6 +121,7 @@
   const DEFAULT_SETTINGS = {
     playQuestions: 10,
     unlockMin: 8,
+    showChoiceLabels: false, // hide words below answer icons by default
     voiceStyle: "kid", // kid | high | soft | default | custom
     voiceURI: "", // SpeechSynthesisVoice.voiceURI when custom
     lang: "en", // en | zh | both
@@ -1411,7 +1451,7 @@
       prompt: "Drink from a cup! Find the cup!",
       praise: "Cup! Drink time!",
       correctPool: ["cup"],
-      wrongPool: ["ball", "shoe", "key", "car"],
+      wrongPool: ["ball", "shoes", "key", "car"],
     },
     {
       id: "go-plane",
@@ -1573,7 +1613,7 @@
       prompt: "Take a photo! Find the camera!",
       praise: "Camera! Smile!",
       correctPool: ["camera"],
-      wrongPool: ["phone", "TV", "book", "cake"],
+      wrongPool: ["phone", "tv", "book", "cake"],
     },
     {
       id: "food-orange-vs-ball",
@@ -1835,6 +1875,375 @@
     { id: "num-count-5", category: "numbers", feeling: "happy", prompt: "Fingers on one hand. Find five!", praise: "Five fingers!", correctPool: ["num-5"], wrongPool: ["num-2", "num-8", "num-10"], minLevel: 2 },
     { id: "pig-apple", category: "treats", feeling: "hungry", prompt: "Pig likes apples. Give an apple!", praise: "Oink oink! Yummy apple!", correctPool: ["apple"], wrongPool: ["bone", "fish", "soap"], animals: ["pig"] },
     { id: "pig-play", category: "treats", feeling: "happy", prompt: "Pig wants to play! Find the ball!", praise: "Oink! Fun ball!", correctPool: ["ball"], wrongPool: ["bed", "key", "lamp"], animals: ["pig"] },
+
+    // —— Expanded Question Bank (Food riddles & everyday meals) ——
+    { id: "food-riddle-banana", category: "food", feeling: "hungry", prompt: "A long yellow fruit you peel. What is it?", promptZh: "长长黄黄要剥皮的水果是什么？", praise: "Banana! Peel and eat!", praiseZh: "香蕉！剥皮吃！", correctPool: ["banana"], wrongPool: ["apple", "cookie", "car", "shoes"] },
+    { id: "food-riddle-watermelon", category: "food", feeling: "hungry", prompt: "Big green fruit, sweet and red inside!", promptZh: "大大的绿皮红心水果是什么？", praise: "Watermelon! So juicy!", praiseZh: "西瓜！好多汁！", correctPool: ["watermelon"], wrongPool: ["banana", "bread", "ball", "hat"] },
+    { id: "food-riddle-pizza", category: "food", feeling: "hungry", prompt: "A yummy cheesy slice for dinner!", promptZh: "晚餐想吃香喷喷的芝士三角饼！", praise: "Pizza! Cheesy yum!", praiseZh: "披萨！好香！", correctPool: ["pizza"], wrongPool: ["milk", "soap", "shoes", "clock"] },
+    { id: "food-riddle-cake", category: "food", feeling: "happy", prompt: "Happy birthday! Time to blow out candles on the...", promptZh: "生日快乐！吹蜡烛要吃什么？", praise: "Birthday cake! Make a wish!", praiseZh: "蛋糕！许个愿吧！", correctPool: ["cake"], wrongPool: ["carrot", "rice", "egg", "book"] },
+    { id: "food-riddle-milk", category: "food", feeling: "thirsty", prompt: "A white drink that helps bones grow strong!", promptZh: "白白的饮料，喝了长高高！", praise: "Milk! Strong and healthy!", praiseZh: "牛奶！喝了长高高！", correctPool: ["milk"], wrongPool: ["pizza", "apple", "toy", "coat"] },
+    { id: "food-riddle-icecream", category: "food", feeling: "happy", prompt: "A cold sweet scoop on a hot sunny day!", promptZh: "热天吃的冰凉甜甜零食是什么？", praise: "Ice cream! Lick lick!", praiseZh: "冰淇淋！冰冰甜甜！", correctPool: ["ice-cream"], wrongPool: ["rice", "egg", "scarf", "boots"] },
+    { id: "food-riddle-strawberry", category: "food", feeling: "hungry", prompt: "A little red berry with tiny seeds!", promptZh: "小红果子上面有小点点是什么？", praise: "Strawberry! Sweet berry!", praiseZh: "草莓！甜甜的！", correctPool: ["strawberry"], wrongPool: ["pear", "banana", "bread", "cup"] },
+    { id: "food-riddle-grape", category: "food", feeling: "hungry", prompt: "Little round purple fruits in a bunch!", promptZh: "一串串圆圆的紫色水果是什么？", praise: "Grapes! Pop pop!", praiseZh: "葡萄！一颗一颗吃！", correctPool: ["grape"], wrongPool: ["orange", "apple", "egg", "cake"] },
+    { id: "food-riddle-egg", category: "food", feeling: "hungry", prompt: "Crack the shell for breakfast!", promptZh: "早餐敲开壳来吃的是什么？", praise: "An egg! Great breakfast!", praiseZh: "鸡蛋！营养早餐！", correctPool: ["egg"], wrongPool: ["watermelon", "juice", "ball", "hat"] },
+    { id: "food-riddle-bread", category: "food", feeling: "hungry", prompt: "Soft slices to make a sandwich!", promptZh: "软软的，可以做三明治的是什么？", praise: "Bread! Soft and tasty!", praiseZh: "面包！软软真好吃！", correctPool: ["bread"], wrongPool: ["water", "grape", "shoes", "lamp"] },
+    { id: "food-riddle-juice", category: "food", feeling: "thirsty", prompt: "A sweet fruit drink with a little straw!", promptZh: "带小吸管的甜甜水果饮料是什么？", praise: "Juice! Sip sip!", praiseZh: "果汁！好喝！", correctPool: ["juice"], wrongPool: ["bread", "pizza", "bed", "gloves"] },
+    { id: "food-riddle-rice", category: "food", feeling: "hungry", prompt: "A warm white bowl for lunch with a spoon!", promptZh: "午餐用勺子吃的白白热饭是什么？", praise: "Rice! Warm and yummy!", praiseZh: "米饭！香喷喷！", correctPool: ["rice"], wrongPool: ["ice-cream", "cookie", "ball", "bike"] },
+    { id: "food-riddle-orange", category: "food", feeling: "hungry", prompt: "A round juicy citrus fruit!", promptZh: "圆圆酸酸甜甜的橙色水果是什么？", praise: "Orange! Fresh and sweet!", praiseZh: "橙子！酸甜多汁！", correctPool: ["orange"], wrongPool: ["banana", "rice", "milk", "chair"] },
+    { id: "food-riddle-pear", category: "food", feeling: "hungry", prompt: "A sweet green fruit shaped like a little bell!", promptZh: "像小铃铛一样的甜水果是什么？", praise: "Pear! Juicy crunch!", praiseZh: "梨！清甜多汁！", correctPool: ["pear"], wrongPool: ["pizza", "cake", "cookie", "egg"] },
+    { id: "food-riddle-apple-red", category: "food", feeling: "hungry", prompt: "A shiny red crunchy fruit for {name}!", promptZh: "红彤彤脆脆的水果给{name}吃！", praise: "Apple! Crunch crunch!", praiseZh: "苹果！咔嚓咔嚓！", correctPool: ["apple"], wrongPool: ["banana", "grape", "milk", "bread"] },
+    { id: "food-riddle-carrot-bunny", category: "food", feeling: "hungry", prompt: "A long crunchy orange veggie from the garden!", promptZh: "菜园里长长脆脆的橙色蔬菜是什么？", praise: "Carrot! Crunch crunch!", praiseZh: "胡萝卜！嘎嘣脆！", correctPool: ["carrot"], wrongPool: ["cake", "ice-cream", "milk", "cup"] },
+    { id: "food-riddle-cookie-oven", category: "food", feeling: "hungry", prompt: "A round sweet biscuit fresh from the oven!", promptZh: "烤箱里刚烤好的圆圆甜点心！", praise: "Cookie! Yum yum!", praiseZh: "饼干！香甜酥脆！", correctPool: ["cookie"], wrongPool: ["water", "rice", "pear", "soap"] },
+    { id: "food-riddle-cup-drink", category: "food", feeling: "thirsty", prompt: "We pour warm tea or water inside this!", promptZh: "用来倒水喝的东西是什么？", praise: "A cup! Careful, hold tight!", praiseZh: "杯子！拿稳哦！", correctPool: ["cup"], wrongPool: ["pizza", "carrot", "shoes", "ball"] },
+
+    // —— Expanded Question Bank (Home riddles & daily routines) ——
+    { id: "home-riddle-clock", category: "home", feeling: "happy", prompt: "Tick tock! What tells us the time?", promptZh: "嘀嗒嘀嗒！什么东西告诉我们时间？", praise: "The clock! Tick tock!", praiseZh: "钟！嘀嗒嘀嗒！", correctPool: ["clock"], wrongPool: ["lamp", "book", "apple", "hat"] },
+    { id: "home-riddle-key", category: "home", feeling: "happy", prompt: "Turn this little tool to unlock the door!", promptZh: "用来开门锁的小工具是什么？", praise: "The key! Click open!", praiseZh: "钥匙！咔嗒开门！", correctPool: ["key"], wrongPool: ["cup", "clock", "ball", "milk"] },
+    { id: "home-riddle-lamp", category: "home", feeling: "happy", prompt: "It is dark inside! Turn on something bright!", promptZh: "房间黑黑的！打开什么会变亮？", praise: "The lamp! Bright light!", praiseZh: "灯！亮堂堂！", correctPool: ["lamp"], wrongPool: ["bed", "chair", "shoes", "cookie"] },
+    { id: "home-riddle-bed", category: "home", feeling: "sleepy", prompt: "Pull up the cozy blanket and go to sleep here!", promptZh: "盖上暖暖被子睡觉的地方是哪里？", praise: "Bed! Sweet dreams!", praiseZh: "床！晚安好梦！", correctPool: ["bed"], wrongPool: ["chair", "tv", "car", "bike"] },
+    { id: "home-riddle-chair", category: "home", feeling: "happy", prompt: "Time to sit down at the table!", promptZh: "坐在餐桌旁需要坐什么？", praise: "A chair! Sit nicely!", praiseZh: "椅子！坐好好！", correctPool: ["chair"], wrongPool: ["lamp", "phone", "umbrella", "sun"] },
+    { id: "home-riddle-book", category: "home", feeling: "happy", prompt: "Turn the pages to read a bedtime story!", promptZh: "翻开一页一页看睡前故事的是什么？", praise: "A book! Story time!", praiseZh: "书！讲故事时间！", correctPool: ["book"], wrongPool: ["tv", "door", "ball", "cake"] },
+    { id: "home-riddle-window", category: "home", feeling: "happy", prompt: "Look outside at the sunshine through this!", promptZh: "透过什么可以看到外面的太阳？", praise: "The window! Peek outside!", praiseZh: "窗！看看外面！", correctPool: ["window"], wrongPool: ["bed", "bag", "soap", "cup"] },
+    { id: "home-riddle-door", category: "home", feeling: "happy", prompt: "Knock knock! Open this to come inside!", promptZh: "咚咚咚！敲什么可以走进房间？", praise: "The door! Come on in!", praiseZh: "门！请进！", correctPool: ["door"], wrongPool: ["lamp", "clock", "brush", "book"] },
+    { id: "home-riddle-phone", category: "home", feeling: "happy", prompt: "Ring ring! Call Grandma to say hello!", promptZh: "叮铃铃！用什么给外婆打电话？", praise: "The phone! Hello Grandma!", praiseZh: "电话！喂，外婆你好！", correctPool: ["phone"], wrongPool: ["camera", "clock", "chair", "soap"] },
+    { id: "home-riddle-tv", category: "home", feeling: "happy", prompt: "Sit on the sofa and watch a cartoon on this!", promptZh: "坐在沙发上看动画片用的是什么？", praise: "The TV! Cartoon time!", praiseZh: "电视！看动画片！", correctPool: ["tv"], wrongPool: ["door", "key", "brush", "bed"] },
+    { id: "home-riddle-soap", category: "home", feeling: "happy", prompt: "Make bubbly foam to wash muddy hands!", promptZh: "洗脏脏小手搓泡泡用的是什么？", praise: "Soap! Bubbly clean!", praiseZh: "肥皂！洗出泡泡真干净！", correctPool: ["soap"], wrongPool: ["cookie", "bread", "book", "toy"] },
+    { id: "home-riddle-brush", category: "home", feeling: "happy", prompt: "Morning and night, keep your smile shiny!", promptZh: "早晚刷牙让牙齿白白亮亮用什么？", praise: "Toothbrush! Brush brush!", praiseZh: "牙刷！刷刷刷！", correctPool: ["brush"], wrongPool: ["key", "lamp", "phone", "chair"] },
+    { id: "home-riddle-bag", category: "home", feeling: "happy", prompt: "Pack your snacks and toys inside this to go out!", promptZh: "出门装零食和玩具用的是什么？", praise: "A bag! Ready to go!", praiseZh: "袋子！装好出发！", correctPool: ["bag"], wrongPool: ["bed", "tv", "window", "clock"] },
+    { id: "home-riddle-camera", category: "home", feeling: "happy", prompt: "Say cheese! Snap a happy picture!", promptZh: "笑一个！咔嚓拍照片用什么？", praise: "A camera! Click smile!", praiseZh: "相机！咔嚓真可爱！", correctPool: ["camera"], wrongPool: ["phone", "lamp", "cup", "key"] },
+    { id: "home-riddle-umbrella", category: "home", feeling: "happy", prompt: "Drip drop, it is raining! Hold this up to stay dry!", promptZh: "下雨啦！撑开什么不淋湿？", praise: "An umbrella! Stay dry!", praiseZh: "雨伞！不怕下雨啦！", correctPool: ["umbrella"], wrongPool: ["sun", "ball", "hat", "book"] },
+    { id: "home-riddle-gift", category: "home", feeling: "love", prompt: "A pretty box wrapped with a ribbon for a party!", promptZh: "系着漂亮蝴蝶结送人的盒子是什么？", praise: "A gift! What a surprise!", praiseZh: "礼物！好惊喜！", correctPool: ["gift"], wrongPool: ["chair", "soap", "clock", "door"] },
+
+    // —— Expanded Question Bank (Playground, Vehicles & Outdoors) ——
+    { id: "play-riddle-plane", category: "playground", feeling: "happy", prompt: "Whoosh! It has big wings and flies in the clouds!", promptZh: "咻！长着大翅膀在云里飞的是什么？", praise: "An airplane! Zoom high!", praiseZh: "飞机！飞得真高！", correctPool: ["plane"], wrongPool: ["ship", "bus", "bike", "train"] },
+    { id: "play-riddle-ship", category: "playground", feeling: "happy", prompt: "Toot toot! It sails across the big blue ocean!", promptZh: "呜呜！在大海里航行的是什么？", praise: "A ship! Sail away!", praiseZh: "船！在大海上航行！", correctPool: ["ship"], wrongPool: ["plane", "car", "truck", "rocket"] },
+    { id: "play-riddle-train", category: "playground", feeling: "happy", prompt: "Choo choo! It rolls along metal tracks!", promptZh: "呜呜咔嚓！在铁轨上跑的是什么？", praise: "A train! Choo choo!", praiseZh: "火车！呜呜咔嚓！", correctPool: ["train"], wrongPool: ["bike", "ship", "plane", "taxi"] },
+    { id: "play-riddle-bus", category: "playground", feeling: "happy", prompt: "A big vehicle with lots of seats for friends!", promptZh: "有很多座位可以载好多小朋友的车！", praise: "A bus! Beep beep!", praiseZh: "巴士！滴滴出发！", correctPool: ["bus"], wrongPool: ["bike", "rocket", "ship", "helicopter"] },
+    { id: "play-riddle-bike", category: "playground", feeling: "happy", prompt: "Two wheels you pedal with your feet!", promptZh: "用脚踩着骑的两轮车是什么？", praise: "A bike! Ring ring!", praiseZh: "自行车！叮铃铃！", correctPool: ["bike"], wrongPool: ["bus", "truck", "plane", "train"] },
+    { id: "play-riddle-taxi", category: "playground", feeling: "happy", prompt: "A bright yellow city car you can wave to!", promptZh: "招招手就能坐的黄色小汽车！", praise: "A taxi! Hop in!", praiseZh: "出租车！上车吧！", correctPool: ["taxi"], wrongPool: ["ship", "train", "bike", "rocket"] },
+    { id: "play-riddle-truck", category: "playground", feeling: "happy", prompt: "A big strong vehicle that carries heavy boxes!", promptZh: "装满大箱子的大力士车是什么？", praise: "A truck! Vroom vroom!", praiseZh: "货车！呜呜有力气！", correctPool: ["truck"], wrongPool: ["bike", "plane", "ship", "taxi"] },
+    { id: "play-riddle-rocket", category: "playground", feeling: "happy", prompt: "3, 2, 1, blast off to the moon and stars!", promptZh: "三、二、一！飞向月亮和星星的是什么？", praise: "A rocket! Blast off!", praiseZh: "火箭！发射！", correctPool: ["rocket"], wrongPool: ["bus", "car", "ship", "bike"] },
+    { id: "play-riddle-helicopter", category: "playground", feeling: "happy", prompt: "Whir whir! It flies with spinning blades on top!", promptZh: "头顶有大螺旋桨转呀转会飞的是什么？", praise: "A helicopter! Whir whir!", praiseZh: "直升机！嗡嗡飞！", correctPool: ["helicopter"], wrongPool: ["train", "truck", "ship", "car"] },
+    { id: "play-riddle-slide", category: "playground", feeling: "happy", prompt: "Climb up the ladder and zoom down wheee!", promptZh: "爬上楼梯咻一下滑下来的是什么？", praise: "The slide! Wheee!", praiseZh: "滑梯！咻一下滑下来！", correctPool: ["slide"], wrongPool: ["swing", "carousel", "tree", "ball"] },
+    { id: "play-riddle-swing", category: "playground", feeling: "happy", prompt: "Kick your legs and fly back and forth!", promptZh: "荡高高、前后摇晃的是什么？", praise: "The swing! Up so high!", praiseZh: "秋千！荡得好高！", correctPool: ["swing"], wrongPool: ["slide", "bike", "flower", "ball"] },
+    { id: "play-riddle-carousel", category: "playground", feeling: "happy", prompt: "Cute painted horses spinning round and round!", promptZh: "转呀转的彩色小马是什么？", praise: "Merry-go-round! Spin spin!", praiseZh: "旋转木马！转呀转！", correctPool: ["carousel"], wrongPool: ["slide", "swing", "truck", "tree"] },
+    { id: "play-riddle-star", category: "playground", feeling: "happy", prompt: "Twinkle twinkle high up in the night sky!", promptZh: "晚上在天空一闪一闪亮晶晶的是什么？", praise: "A star! Twinkle twinkle!", praiseZh: "星星！一闪一闪！", correctPool: ["star"], wrongPool: ["sun", "cloud", "flower", "tree"] },
+    { id: "play-riddle-cloud", category: "playground", feeling: "happy", prompt: "Soft, white, and fluffy floating in the sky!", promptZh: "软绵绵白白飘在天空的是什么？", praise: "A cloud! So fluffy!", praiseZh: "云！软绵绵！", correctPool: ["cloud"], wrongPool: ["tree", "flower", "ball", "bike"] },
+    { id: "play-riddle-flower", category: "playground", feeling: "love", prompt: "Pretty petals that smell sweet in the garden!", promptZh: "花园里香香漂亮的花朵在哪里？", praise: "A flower! Smells so nice!", praiseZh: "花！真香呀！", correctPool: ["flower"], wrongPool: ["car", "ball", "cloud", "slide"] },
+    { id: "play-riddle-tree", category: "playground", feeling: "happy", prompt: "Tall brown trunk with lots of green leaves!", promptZh: "高高树干长满绿叶的是什么？", praise: "A tree! Shady and green!", praiseZh: "树！绿油油！", correctPool: ["tree"], wrongPool: ["flower", "sun", "star", "ball"] },
+    { id: "play-riddle-sun", category: "playground", feeling: "happy", prompt: "Big warm yellow ball shining in the morning!", promptZh: "早上照耀大地的暖暖大太阳在哪里？", praise: "The sun! Good morning!", praiseZh: "太阳！早安！", correctPool: ["sun"], wrongPool: ["moon", "star", "cloud", "tree"] },
+    { id: "play-riddle-park", category: "playground", feeling: "happy", prompt: "A big green place to run, picnic, and play!", promptZh: "有很多草地可以奔跑玩耍的地方！", praise: "The park! Fun day out!", praiseZh: "公园！真好玩！", correctPool: ["park"], wrongPool: ["bed", "tv", "door", "clock"] },
+
+    // —— Expanded Question Bank (Clothes riddles & weather dressing) ——
+    { id: "cloth-riddle-cap", category: "clothes", feeling: "happy", prompt: "Wear this on your head to block the bright sun!", promptZh: "大太阳时戴在头上遮阳光的是什么？", praise: "A cap! Cool shade!", praiseZh: "鸭舌帽！不怕晒！", correctPool: ["cap"], wrongPool: ["socks", "shoes", "pants", "scarf"] },
+    { id: "cloth-riddle-socks", category: "clothes", feeling: "happy", prompt: "Put these soft warm things on your feet before shoes!", promptZh: "穿鞋子之前要先穿在脚上的是什么？", praise: "Socks! Cozy toes!", praiseZh: "袜子！脚丫暖暖的！", correctPool: ["socks"], wrongPool: ["gloves", "hat", "glasses", "coat"] },
+    { id: "cloth-riddle-gloves", category: "clothes", feeling: "sad", prompt: "Brrr! Keep all ten fingers warm in the snow!", promptZh: "好冷！戴在手上保暖手指的是什么？", praise: "Gloves! Warm hands!", praiseZh: "手套！小手暖呼呼！", correctPool: ["gloves"], wrongPool: ["socks", "shorts", "boots", "dress"] },
+    { id: "cloth-riddle-scarf", category: "clothes", feeling: "sad", prompt: "Wrap this soft cloth around your neck when chilly!", promptZh: "天冷围在脖子上暖暖的是什么？", praise: "A scarf! Cozy neck!", praiseZh: "围巾！脖子暖暖的！", correctPool: ["scarf"], wrongPool: ["shoes", "cap", "shorts", "glasses"] },
+    { id: "cloth-riddle-boots", category: "clothes", feeling: "happy", prompt: "Splash in rain puddles without getting wet feet!", promptZh: "下雨踩水坑不湿脚穿什么？", praise: "Boots! Splash splash!", praiseZh: "靴子！踩水坑咯！", correctPool: ["boots"], wrongPool: ["gloves", "hat", "shirt", "scarf"] },
+    { id: "cloth-riddle-glasses", category: "clothes", feeling: "happy", prompt: "Rest these on your nose to help your eyes see!", promptZh: "架在鼻子上帮眼睛看清楚的是什么？", praise: "Glasses! So clear!", praiseZh: "眼镜！看得清清楚楚！", correctPool: ["glasses"], wrongPool: ["hat", "shoes", "socks", "pants"] },
+    { id: "cloth-riddle-shorts", category: "clothes", feeling: "happy", prompt: "Summer is hot! Wear these cool short ones!", promptZh: "夏天好热，腿上穿什么最凉快？", praise: "Shorts! Ready for summer!", praiseZh: "短裤！好凉快！", correctPool: ["shorts"], wrongPool: ["coat", "scarf", "gloves", "boots"] },
+    { id: "cloth-riddle-pants", category: "clothes", feeling: "happy", prompt: "Long comfy clothes that cover both legs!", promptZh: "穿在两条腿上的长长衣物是什么？", praise: "Pants! Pull them on!", praiseZh: "裤子！穿好了！", correctPool: ["pants"], wrongPool: ["hat", "shirt", "glasses", "gloves"] },
+    { id: "cloth-riddle-coat", category: "clothes", feeling: "sad", prompt: "The wind is blowing cold! Zip this up!", promptZh: "外面刮冷风啦！拉上拉链穿什么？", praise: "A jacket! Nice and warm!", praiseZh: "外套！暖和多了！", correctPool: ["coat"], wrongPool: ["shorts", "glasses", "socks", "cap"] },
+    { id: "cloth-riddle-dress", category: "clothes", feeling: "happy", prompt: "Spin and twirl in this pretty party outfit!", promptZh: "转圈圈好漂亮的派对衣服是什么？", praise: "A dress! Pretty twirl!", praiseZh: "裙子！转圈真漂亮！", correctPool: ["dress"], wrongPool: ["boots", "gloves", "cap", "pants"] },
+    { id: "cloth-riddle-shirt", category: "clothes", feeling: "happy", prompt: "Put your arms through the sleeves every morning!", promptZh: "早上穿在身上套袖子的衣服是什么？", praise: "A shirt! Dressed and ready!", praiseZh: "上衣！穿好啦！", correctPool: ["shirt"], wrongPool: ["shoes", "socks", "hat", "glasses"] },
+    { id: "cloth-riddle-shoes", category: "clothes", feeling: "happy", prompt: "Tie these on your feet before going to the park!", promptZh: "去公园前穿在脚上跑步的是什么？", praise: "Shoes! Let's run!", praiseZh: "鞋子！出发去公园！", correctPool: ["shoes"], wrongPool: ["hat", "gloves", "coat", "scarf"] },
+    { id: "cloth-riddle-hat-magic", category: "clothes", feeling: "happy", prompt: "A tall fancy magician topper for your head!", promptZh: "魔术师戴在头上的高高帽子！", praise: "A hat! Ta-da!", praiseZh: "帽子！变魔术啦！", correctPool: ["hat"], wrongPool: ["boots", "shorts", "socks", "pants"] },
+    { id: "cloth-rain-boots-or-shorts", category: "clothes", feeling: "happy", prompt: "Wet rainy day! Which one keeps feet dry?", promptZh: "下雨天路湿湿的，穿什么保护脚？", praise: "Boots! Dry toes!", praiseZh: "靴子！不怕湿！", correctPool: ["boots"], wrongPool: ["shorts", "cap", "glasses", "shirt"], minLevel: 2 },
+
+    // —— Expanded Question Bank (Feelings & Empathy Scenarios) ——
+    {
+      id: "feel-drop-icecream",
+      category: "feelings",
+      feeling: "sad",
+      prompt: "{name} dropped the ice cream! How does {name} feel?",
+      promptZh: "{name}的冰淇淋掉地上了！{name}感觉怎么样？",
+      praise: "Sad! Let's give {name} a hug!",
+      praiseZh: "难过！给{name}抱抱！",
+      correctPool: ["soap"],
+      wrongPool: ["hug", "bed", "banana"],
+      choiceOverride: [
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+      ],
+      choiceOverrideL2: [
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+      choiceOverrideL3: [
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "banana", label: "Hungry", emoji: "😋" },
+      ],
+    },
+    {
+      id: "feel-surprise-gift",
+      category: "feelings",
+      feeling: "surprised",
+      prompt: "Whoa! {name} opened a big surprise box! How does {name} feel?",
+      promptZh: "哇！{name}打开了一个大惊喜盒子！感觉怎么样？",
+      praise: "Surprised! What a fun gift!",
+      praiseZh: "惊讶！好大的惊喜！",
+      correctPool: ["gift"],
+      wrongPool: ["bed", "soap", "water"],
+      choiceOverride: [
+        { id: "gift", label: "Surprised", emoji: "😲" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+      choiceOverrideL2: [
+        { id: "gift", label: "Surprised", emoji: "😲" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+      ],
+      choiceOverrideL3: [
+        { id: "gift", label: "Surprised", emoji: "😲" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "water", label: "Thirsty", emoji: "💧" },
+      ],
+    },
+    {
+      id: "feel-loud-thunder",
+      category: "feelings",
+      feeling: "scared",
+      prompt: "Boom! Loud thunder outside! How does {name} feel?",
+      promptZh: "轰隆！外面打大雷了！{name}感觉怎么样？",
+      praise: "Scared! It's okay, {name} is safe!",
+      praiseZh: "害怕！不怕不怕，很安全！",
+      correctPool: ["cloud"],
+      wrongPool: ["hug", "banana", "bed"],
+      choiceOverride: [
+        { id: "cloud", label: "Scared", emoji: "😨" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+      ],
+      choiceOverrideL2: [
+        { id: "cloud", label: "Scared", emoji: "😨" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "banana", label: "Hungry", emoji: "😋" },
+      ],
+      choiceOverrideL3: [
+        { id: "cloud", label: "Scared", emoji: "😨" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "banana", label: "Hungry", emoji: "😋" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+    },
+    {
+      id: "feel-mama-kiss",
+      category: "feelings",
+      feeling: "love",
+      prompt: "{name} gets a big sweet cuddle! How does {name} feel?",
+      promptZh: "{name}得到了一个温暖大抱抱！感觉怎么样？",
+      praise: "Love! Warm hearts!",
+      praiseZh: "满满的爱！好温暖！",
+      correctPool: ["flower"],
+      wrongPool: ["soap", "cloud", "bed"],
+      choiceOverride: [
+        { id: "flower", label: "Love", emoji: "🥰" },
+        { id: "soap", label: "Angry", emoji: "😠" },
+      ],
+      choiceOverrideL2: [
+        { id: "flower", label: "Love", emoji: "🥰" },
+        { id: "soap", label: "Angry", emoji: "😠" },
+        { id: "cloud", label: "Scared", emoji: "😨" },
+      ],
+      choiceOverrideL3: [
+        { id: "flower", label: "Love", emoji: "🥰" },
+        { id: "soap", label: "Angry", emoji: "😠" },
+        { id: "cloud", label: "Scared", emoji: "😨" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+    },
+    {
+      id: "feel-broken-toy",
+      category: "feelings",
+      feeling: "angry",
+      prompt: "Oh no, someone took {name}'s block tower! How does {name} feel?",
+      promptZh: "哎呀，积木塔被推倒了！{name}感觉怎么样？",
+      praise: "Angry! Take a deep breath!",
+      praiseZh: "生气！深呼吸冷静一下！",
+      correctPool: ["toy"],
+      wrongPool: ["hug", "bed", "flower"],
+      choiceOverride: [
+        { id: "toy", label: "Angry", emoji: "😠" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+      ],
+      choiceOverrideL2: [
+        { id: "toy", label: "Angry", emoji: "😠" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+      choiceOverrideL3: [
+        { id: "toy", label: "Angry", emoji: "😠" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "flower", label: "Love", emoji: "🥰" },
+      ],
+    },
+    {
+      id: "feel-win-star",
+      category: "feelings",
+      feeling: "happy",
+      prompt: "{name} won a shiny gold star! How does {name} feel?",
+      promptZh: "{name}赢得了闪亮的小星星！感觉怎么样？",
+      praise: "Happy! Big bright smile!",
+      praiseZh: "开心！笑得好灿烂！",
+      correctPool: ["star"],
+      wrongPool: ["soap", "toy", "cloud"],
+      choiceOverride: [
+        { id: "star", label: "Happy", emoji: "😊" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+      ],
+      choiceOverrideL2: [
+        { id: "star", label: "Happy", emoji: "😊" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "toy", label: "Angry", emoji: "😠" },
+      ],
+      choiceOverrideL3: [
+        { id: "star", label: "Happy", emoji: "😊" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "toy", label: "Angry", emoji: "😠" },
+        { id: "cloud", label: "Scared", emoji: "😨" },
+      ],
+    },
+    {
+      id: "feel-ran-race",
+      category: "feelings",
+      feeling: "thirsty",
+      prompt: "{name} ran fast at the park and wants water! How does {name} feel?",
+      promptZh: "{name}在公园跑了好久想喝水！感觉怎么样？",
+      praise: "Thirsty! Time for a cool drink!",
+      praiseZh: "渴了！喝点水吧！",
+      correctPool: ["water"],
+      wrongPool: ["bed", "soap", "toy"],
+      choiceOverride: [
+        { id: "water", label: "Thirsty", emoji: "💧" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+      choiceOverrideL2: [
+        { id: "water", label: "Thirsty", emoji: "💧" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+      ],
+      choiceOverrideL3: [
+        { id: "water", label: "Thirsty", emoji: "💧" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+        { id: "toy", label: "Angry", emoji: "😠" },
+      ],
+    },
+    {
+      id: "feel-tummy-rumble",
+      category: "feelings",
+      feeling: "hungry",
+      prompt: "Rumble rumble goes {name}'s tummy! How does {name} feel?",
+      promptZh: "{name}的肚子咕噜咕噜叫！感觉怎么样？",
+      praise: "Hungry! Let's eat!",
+      praiseZh: "饿了！开饭啦！",
+      correctPool: ["banana"],
+      wrongPool: ["cloud", "bed", "soap"],
+      choiceOverride: [
+        { id: "banana", label: "Hungry", emoji: "😋" },
+        { id: "cloud", label: "Scared", emoji: "😨" },
+      ],
+      choiceOverrideL2: [
+        { id: "banana", label: "Hungry", emoji: "😋" },
+        { id: "cloud", label: "Scared", emoji: "😨" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+      ],
+      choiceOverrideL3: [
+        { id: "banana", label: "Hungry", emoji: "😋" },
+        { id: "cloud", label: "Scared", emoji: "😨" },
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "soap", label: "Sad", emoji: "😢" },
+      ],
+    },
+    {
+      id: "feel-late-night",
+      category: "feelings",
+      feeling: "sleepy",
+      prompt: "Yawn! {name}'s eyes are closing! How does {name} feel?",
+      promptZh: "哈欠！{name}眼皮都在打架了！感觉怎么样？",
+      praise: "Sleepy! Time for bed!",
+      praiseZh: "困了！该睡觉啦！",
+      correctPool: ["bed"],
+      wrongPool: ["hug", "toy", "gift"],
+      choiceOverride: [
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+      ],
+      choiceOverrideL2: [
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "gift", label: "Surprised", emoji: "😲" },
+      ],
+      choiceOverrideL3: [
+        { id: "bed", label: "Sleepy", emoji: "😴" },
+        { id: "hug", label: "Happy", emoji: "😊" },
+        { id: "gift", label: "Surprised", emoji: "😲" },
+        { id: "toy", label: "Angry", emoji: "😠" },
+      ],
+    },
+    { id: "feel-scared-comfort", category: "feelings", feeling: "scared", prompt: "{name} is scared of the dark. Give a comforting hug!", promptZh: "{name}怕黑，给个安慰的抱抱吧！", praise: "Big cozy hug! All safe now!", praiseZh: "温暖抱抱，不害怕啦！", correctPool: ["hug"], wrongPool: ["car", "shoes", "clock", "pizza"] },
+    { id: "feel-angry-calm", category: "feelings", feeling: "angry", prompt: "{name} is grumpy. Share a soft cuddly toy!", promptZh: "{name}有点生气，分享一个软软的玩具吧！", praise: "Cuddly toy helps {name} calm down!", praiseZh: "软软玩具让{name}开心起来！", correctPool: ["toy"], wrongPool: ["soap", "boots", "key", "clock"] },
+    { id: "feel-love-gift", category: "feelings", feeling: "love", prompt: "{name} loves you! Give a pretty flower!", promptZh: "{name}好爱你！送一朵漂亮的花吧！", praise: "A sweet flower! Thank you!", praiseZh: "香香的花朵！谢谢你！", correctPool: ["flower"], wrongPool: ["soap", "shoes", "truck", "lamp"] },
+    { id: "feel-happy-party", category: "feelings", feeling: "happy", prompt: "{name} is celebrating! Share a birthday cake!", promptZh: "{name}在庆祝！分享一个蛋糕吧！", praise: "Yay! Happy party cake!", praiseZh: "耶！一起吃蛋糕！", correctPool: ["cake"], wrongPool: ["brush", "soap", "door", "key"] },
+    { id: "feel-sad-story", category: "feelings", feeling: "sad", prompt: "{name} feels blue. Read a fun story together!", promptZh: "{name}不开心，一起看本有趣的故事书吧！", praise: "A story book! {name} smiles again!", praiseZh: "故事书！{name}又笑啦！", correctPool: ["book"], wrongPool: ["soap", "boots", "truck", "clock"] },
+
+    // —— Expanded Question Bank (Colors in the Real World) ——
+    { id: "color-riddle-banana", category: "colors", feeling: "happy", prompt: "What color is a ripe banana?", promptZh: "熟香蕉是什么颜色？", praise: "Yellow like a banana!", praiseZh: "黄色！像香蕉一样！", correctPool: ["color-yellow"], wrongPool: ["color-blue", "color-purple", "color-black"] },
+    { id: "color-riddle-apple", category: "colors", feeling: "happy", prompt: "What color is a shiny apple?", promptZh: "红苹果是什么颜色？", praise: "Red like an apple!", praiseZh: "红色！像苹果一样！", correctPool: ["color-red"], wrongPool: ["color-blue", "color-yellow", "color-purple"] },
+    { id: "color-riddle-milk", category: "colors", feeling: "happy", prompt: "What color is fresh milk?", promptZh: "牛奶是什么颜色？", praise: "White like milk!", praiseZh: "白色！像牛奶一样！", correctPool: ["color-white"], wrongPool: ["color-black", "color-red", "color-green"] },
+    { id: "color-riddle-carrot", category: "colors", feeling: "happy", prompt: "What color is a crunchy carrot?", promptZh: "胡萝卜是什么颜色？", praise: "Orange like a carrot!", praiseZh: "橙色！像胡萝卜一样！", correctPool: ["color-orange"], wrongPool: ["color-blue", "color-pink", "color-black"] },
+    { id: "color-riddle-pig", category: "colors", feeling: "love", prompt: "What color is a cute little pig?", promptZh: "可爱的小猪是什么颜色？", praise: "Pink like a pig!", praiseZh: "粉红色！像小猪一样！", correctPool: ["color-pink"], wrongPool: ["color-green", "color-black", "color-blue"] },
+    { id: "color-riddle-grapes", category: "colors", feeling: "happy", prompt: "What color are juicy grapes?", promptZh: "葡萄是什么颜色？", praise: "Purple like grapes!", praiseZh: "紫色！像葡萄一样！", correctPool: ["color-purple"], wrongPool: ["color-yellow", "color-orange", "color-white"] },
+    { id: "color-riddle-bear", category: "colors", feeling: "happy", prompt: "What color is a cozy teddy bear?", promptZh: "泰迪小熊是什么颜色？", praise: "Brown like a bear!", praiseZh: "棕色！像小熊一样！", correctPool: ["color-brown"], wrongPool: ["color-pink", "color-blue", "color-yellow"] },
+    { id: "color-riddle-night", category: "colors", feeling: "sleepy", prompt: "What color is the dark night sky?", promptZh: "漆黑的夜空是什么颜色？", praise: "Black like the night!", praiseZh: "黑色！像夜空一样！", correctPool: ["color-black"], wrongPool: ["color-white", "color-yellow", "color-pink"] },
+    { id: "color-riddle-leaf", category: "colors", feeling: "happy", prompt: "What color are leaves on a tree?", promptZh: "树上的叶子是什么颜色？", praise: "Green like leaves!", praiseZh: "绿色！像树叶一样！", correctPool: ["color-green"], wrongPool: ["color-red", "color-purple", "color-orange"] },
+    { id: "color-riddle-cloud", category: "colors", feeling: "happy", prompt: "What color is a fluffy cloud?", promptZh: "软绵绵的白云是什么颜色？", praise: "White like a cloud!", praiseZh: "白色！像白云一样！", correctPool: ["color-white"], wrongPool: ["color-brown", "color-black", "color-red"] },
+    { id: "color-riddle-ocean", category: "colors", feeling: "happy", prompt: "What color is the big ocean?", promptZh: "宽阔的大海是什么颜色？", praise: "Blue like the sea!", praiseZh: "蓝色！像大海一样！", correctPool: ["color-blue"], wrongPool: ["color-orange", "color-yellow", "color-brown"] },
+    { id: "color-riddle-orange-fruit", category: "colors", feeling: "happy", prompt: "What color is a big pumpkin?", promptZh: "大南瓜是什么颜色？", praise: "Orange like a pumpkin!", praiseZh: "橙色！像南瓜一样！", correctPool: ["color-orange"], wrongPool: ["color-blue", "color-purple", "color-white"] },
+    { id: "color-riddle-strawberry", category: "colors", feeling: "hungry", prompt: "What color is a sweet strawberry?", promptZh: "甜甜的草莓是什么颜色？", praise: "Red like a strawberry!", praiseZh: "红色！像草莓一样！", correctPool: ["color-red"], wrongPool: ["color-green", "color-blue", "color-brown"] },
+    { id: "color-riddle-flower-pink", category: "colors", feeling: "love", prompt: "What color is cotton candy?", promptZh: "甜甜的棉花糖是什么颜色？", praise: "Pink! So sweet!", praiseZh: "粉红色！甜甜的！", correctPool: ["color-pink"], wrongPool: ["color-black", "color-brown", "color-green"] },
+    { id: "color-riddle-chocolate", category: "colors", feeling: "hungry", prompt: "What color is yummy chocolate?", promptZh: "好吃的巧克力是什么颜色？", praise: "Brown like chocolate!", praiseZh: "棕色！像巧克力！", correctPool: ["color-brown"], wrongPool: ["color-blue", "color-green", "color-pink"] },
+    { id: "color-riddle-panda-spot", category: "colors", feeling: "happy", prompt: "What color are a panda's ears?", promptZh: "大熊猫的耳朵是什么颜色？", praise: "Black! Cute panda!", praiseZh: "黑色！可爱熊猫！", correctPool: ["color-black"], wrongPool: ["color-pink", "color-orange", "color-green"] },
+
+    // —— Expanded Question Bank (Numbers, Counting & Toddler Math) ——
+    { id: "num-riddle-nose", category: "numbers", feeling: "happy", prompt: "How many noses are on your face?", promptZh: "你的脸上有几个鼻子？", praise: "One little nose!", praiseZh: "一个鼻子！", correctPool: ["num-1"], wrongPool: ["num-2", "num-4", "num-6"] },
+    { id: "num-riddle-eyes", category: "numbers", feeling: "happy", prompt: "How many eyes do you have?", promptZh: "你有几只眼睛？", praise: "Two bright eyes!", praiseZh: "两只眼睛！", correctPool: ["num-2"], wrongPool: ["num-1", "num-5", "num-8"] },
+    { id: "num-riddle-bike-wheels", category: "numbers", feeling: "happy", prompt: "How many wheels are on a bike?", promptZh: "自行车有几个轮子？", praise: "Two wheels!", praiseZh: "两个轮子！", correctPool: ["num-2"], wrongPool: ["num-3", "num-6", "num-9"] },
+    { id: "num-riddle-triangle", category: "numbers", feeling: "happy", prompt: "How many sides does a triangle have?", promptZh: "三角形有几条边？", praise: "Three sides!", praiseZh: "三条边！", correctPool: ["num-3"], wrongPool: ["num-1", "num-5", "num-7"], minLevel: 2 },
+    { id: "num-riddle-car-wheels", category: "numbers", feeling: "happy", prompt: "How many wheels are on a car?", promptZh: "小汽车有几个轮子？", praise: "Four wheels! Vroom!", praiseZh: "四个轮子！", correctPool: ["num-4"], wrongPool: ["num-2", "num-6", "num-10"] },
+    { id: "num-riddle-dog-legs", category: "numbers", feeling: "happy", prompt: "How many legs does a puppy have?", promptZh: "小狗有几条腿？", praise: "Four furry legs!", praiseZh: "四条腿！", correctPool: ["num-4"], wrongPool: ["num-1", "num-3", "num-8"] },
+    { id: "num-riddle-week", category: "numbers", feeling: "happy", prompt: "How many days are in a week?", promptZh: "一个星期有几天？", praise: "Seven days!", praiseZh: "七天！", correctPool: ["num-7"], wrongPool: ["num-3", "num-5", "num-10"], minLevel: 2 },
+    { id: "num-riddle-two-hands", category: "numbers", feeling: "happy", prompt: "How many fingers on two hands together?", promptZh: "两只手一共有几根手指？", praise: "Ten wiggly fingers!", praiseZh: "十根手指！", correctPool: ["num-10"], wrongPool: ["num-4", "num-6", "num-8"] },
+    { id: "num-add-1-1", category: "numbers", feeling: "happy", prompt: "One apple plus one more apple makes...", promptZh: "1个苹果再加1个苹果等于几个？", praise: "Two apples!", praiseZh: "2个！真聪明！", correctPool: ["num-2"], wrongPool: ["num-1", "num-4", "num-7"] },
+    { id: "num-add-2-1", category: "numbers", feeling: "happy", prompt: "Two cookies plus one more cookie makes...", promptZh: "2块饼干再加1块等于几块？", praise: "Three cookies!", praiseZh: "3块！棒极了！", correctPool: ["num-3"], wrongPool: ["num-1", "num-5", "num-8"] },
+    { id: "num-add-2-2", category: "numbers", feeling: "happy", prompt: "Two stars plus two more stars makes...", promptZh: "2颗星星加2颗星星等于几颗？", praise: "Four stars!", praiseZh: "4颗！太棒了！", correctPool: ["num-4"], wrongPool: ["num-2", "num-6", "num-9"], minLevel: 2 },
+    { id: "num-add-3-2", category: "numbers", feeling: "happy", prompt: "Three balls plus two more balls makes...", promptZh: "3个球加2个球等于几个？", praise: "Five balls!", praiseZh: "5个！真厉害！", correctPool: ["num-5"], wrongPool: ["num-2", "num-7", "num-9"], minLevel: 2 },
+    { id: "num-add-3-3", category: "numbers", feeling: "happy", prompt: "Three flowers plus three more makes...", promptZh: "3朵花加3朵花等于几朵？", praise: "Six flowers!", praiseZh: "6朵！好棒！", correctPool: ["num-6"], wrongPool: ["num-3", "num-8", "num-10"], minLevel: 2 },
+    { id: "num-add-4-3", category: "numbers", feeling: "happy", prompt: "Four berries plus three more makes...", promptZh: "4颗草莓加3颗等于几颗？", praise: "Seven berries!", praiseZh: "7颗！答对了！", correctPool: ["num-7"], wrongPool: ["num-4", "num-9", "num-2"], minLevel: 3 },
+    { id: "num-add-4-4", category: "numbers", feeling: "happy", prompt: "Four plus four! How many is that?", promptZh: "4加4等于几？", praise: "Eight! Great counting!", praiseZh: "8！数得真好！", correctPool: ["num-8"], wrongPool: ["num-4", "num-6", "num-10"], minLevel: 3 },
+    { id: "num-add-5-4", category: "numbers", feeling: "happy", prompt: "Five plus four! Count them up!", promptZh: "5加4等于几？", praise: "Nine! Superstar!", praiseZh: "9！超级棒！", correctPool: ["num-9"], wrongPool: ["num-5", "num-7", "num-3"], minLevel: 3 },
+    { id: "num-add-5-5", category: "numbers", feeling: "happy", prompt: "Five plus five! Count both hands!", promptZh: "5加5等于几？", praise: "Ten! Amazing!", praiseZh: "10！太厉害了！", correctPool: ["num-10"], wrongPool: ["num-5", "num-7", "num-8"], minLevel: 2 },
+    { id: "num-after-5", category: "numbers", feeling: "happy", prompt: "Count: 4, 5... what number comes next?", promptZh: "数一数：4、5、下一个数字是几？", praise: "Six comes next!", praiseZh: "下一个是6！", correctPool: ["num-6"], wrongPool: ["num-3", "num-8", "num-10"] },
+
+    // —— Expanded Question Bank (Animal Friends & Treats) ——
+    { id: "bunny-strawberry", category: "treats", feeling: "hungry", prompt: "Bunny wants a sweet red berry!", promptZh: "小兔想吃甜甜的小红草莓！", praise: "Hop hop! Sweet strawberry for Bunny!", praiseZh: "蹦蹦跳！给小兔吃草莓！", correctPool: ["strawberry"], wrongPool: ["bone", "soap", "boots", "clock"], animals: ["bunny"] },
+    { id: "bunny-flower", category: "treats", feeling: "happy", prompt: "Bunny is hopping in the garden! Find a flower!", promptZh: "小兔在花园里跳呀跳，找朵花吧！", praise: "Pretty flower for Bunny!", praiseZh: "漂亮的花送给小兔！", correctPool: ["flower"], wrongPool: ["truck", "tv", "key", "pizza"], animals: ["bunny"] },
+    { id: "cat-milk", category: "treats", feeling: "thirsty", prompt: "Meow! Cat wants a warm drink!", promptZh: "喵呜！小猫想喝白白的牛奶！", praise: "Purr purr! Yummy milk for Cat!", praiseZh: "呼噜呼噜！小猫爱喝牛奶！", correctPool: ["milk"], wrongPool: ["bone", "carrot", "shoes", "bike"], animals: ["cat"] },
+    { id: "cat-sleep-bed", category: "treats", feeling: "sleepy", prompt: "Cat wants a cozy nap! Where should Cat curl up?", promptZh: "小猫想打盹啦！去哪里睡最舒服？", praise: "Purr... Cat loves the cozy bed!", praiseZh: "呼噜呼噜，小猫在床上睡着了！", correctPool: ["bed"], wrongPool: ["bus", "slide", "umbrella", "phone"], animals: ["cat"] },
+    { id: "dog-park-walk", category: "treats", feeling: "happy", prompt: "Woof! Dog wants to run outside on the grass!", promptZh: "汪汪！小狗想去外面草地奔跑！", praise: "Yay! Park time for Dog!", praiseZh: "耶！带小狗去公园！", correctPool: ["park"], wrongPool: ["bed", "tv", "soap", "clock"], animals: ["dog"] },
+    { id: "dog-ball-fetch", category: "treats", feeling: "happy", prompt: "Woof woof! Throw something round for Dog to fetch!", promptZh: "汪汪！扔个圆圆的玩具让小狗去捡！", praise: "Good catch, Dog!", praiseZh: "接得好，小狗！", correctPool: ["ball"], wrongPool: ["lamp", "book", "egg", "scarf"], animals: ["dog"] },
+    { id: "dino-water-swim", category: "treats", feeling: "happy", prompt: "Axolotl loves to splash and swim! Give cool water!", promptZh: "六角恐龙最爱游泳玩水！给它清水！", praise: "Splash splash! Happy Axolotl!", praiseZh: "哗啦哗啦！六角恐龙好开心！", correctPool: ["water"], wrongPool: ["boots", "coat", "bread", "tv"], animals: ["dino"] },
+    { id: "dino-star-friend", category: "treats", feeling: "love", prompt: "Axolotl wants a shiny star from the sky!", promptZh: "六角恐龙想要一颗闪亮的小星星！", praise: "Twinkle star for Axolotl!", praiseZh: "送给六角恐龙闪亮星星！", correctPool: ["star"], wrongPool: ["shoes", "soap", "door", "chair"], animals: ["dino"] },
+    { id: "shark-swim-ship", category: "treats", feeling: "happy", prompt: "Baby Shark is in the ocean! Spot the big boat!", promptZh: "小鲨鱼在大海里！找到大船吧！", praise: "Doo doo doo! Big ship!", praiseZh: "嘟嘟嘟！大船来啦！", correctPool: ["ship"], wrongPool: ["bed", "chair", "lamp", "dress"], animals: ["shark"] },
+    { id: "shark-eat-fish", category: "treats", feeling: "hungry", prompt: "Baby Shark is hungry! What swims in the sea?", promptZh: "小鲨鱼饿了！大海里游来游去的食物是什么？", praise: "Chomp chomp! Yummy fish!", praiseZh: "啊呜！好吃的鱼！", correctPool: ["fish"], wrongPool: ["hat", "clock", "book", "bike"], animals: ["shark"] },
+    { id: "bear-cake-party", category: "treats", feeling: "happy", prompt: "It's Bear's party! Bring a sweet treat with candles!", promptZh: "小熊开派对啦！带上有蜡烛的甜点！", praise: "Roar! Bear loves birthday cake!", praiseZh: "小熊最爱生日蛋糕！", correctPool: ["cake"], wrongPool: ["soap", "key", "boots", "phone"], animals: ["bear"] },
+    { id: "bear-warm-hug", category: "treats", feeling: "love", prompt: "Bear gives the coziest cuddles! Give Bear a hug!", promptZh: "小熊最喜欢暖暖抱抱！抱抱小熊吧！", praise: "Big teddy bear hug!", praiseZh: "大大的小熊抱抱！", correctPool: ["hug"], wrongPool: ["truck", "clock", "glasses", "pants"], animals: ["bear"] },
+    { id: "pig-watermelon", category: "treats", feeling: "hungry", prompt: "Oink! Pig wants a big juicy summer fruit!", promptZh: "哼哼！小猪想吃大大多汁的夏天水果！", praise: "Oink oink! Juicy watermelon!", praiseZh: "哼哼！好甜的西瓜！", correctPool: ["watermelon"], wrongPool: ["shoes", "lamp", "key", "gloves"], animals: ["pig"] },
+    { id: "pig-strawberry", category: "treats", feeling: "hungry", prompt: "Pig loves pink and red snacks! Find the sweet berry!", promptZh: "小猪爱吃红彤彤的甜甜果子！", praise: "Oink! Sweet strawberry for Pig!", praiseZh: "哼哼！给小猪吃草莓！", correctPool: ["strawberry"], wrongPool: ["car", "door", "brush", "clock"], animals: ["pig"] },
   ];
 
   const el = {
@@ -1920,6 +2329,7 @@
     unlockNote: document.getElementById("unlock-note"),
     optPlayLength: document.getElementById("opt-play-length"),
     optUnlockMin: document.getElementById("opt-unlock-min"),
+    optChoiceLabels: document.getElementById("opt-choice-labels"),
     optVoiceStyle: document.getElementById("opt-voice-style"),
     optLang: document.getElementById("opt-lang"),
     optSpeakStyle: document.getElementById("opt-speak-style"),
@@ -2066,6 +2476,9 @@
 
   function zhLine(template, correctId) {
     const name = ANIMAL_ZH[state.animalId] || animal().name;
+    if (template && template.promptZh) {
+      return String(template.promptZh).replace(/\{name\}/g, name);
+    }
     const word = ITEM_ZH[correctId] || ((itemById(correctId) || {}).label) || "";
     const id = (template && template.id) || "";
     if (id === "hungry") return name + "饿了。给食物！";
@@ -2091,8 +2504,12 @@
     const mode = langMode();
     const enP = String(englishPrompt || "").replace(/\{name\}/g, animal().name);
     const enA = String(englishPraise || "").replace(/\{name\}/g, animal().name);
+    const zhName = ANIMAL_ZH[state.animalId] || animal().name;
     const zhP = zhLine(template, correctId);
-    const zhA = zhPraise(correctId);
+    const zhA =
+      template && template.praiseZh
+        ? String(template.praiseZh).replace(/\{name\}/g, zhName)
+        : zhPraise(correctId);
     if (mode === "en") {
       return { prompt: enP, praise: enA, promptEn: enP, promptZh: zhP, praiseEn: enA, praiseZh: zhA };
     }
@@ -2134,14 +2551,25 @@
     return a;
   }
 
+  const VALID_PLAY_LENGTHS = [5, 10, 15, 20];
+  const UNLOCK_OPTIONS_BY_LENGTH = {
+    5: [5],
+    10: [5, 8],
+    15: [8, 12],
+    20: [12, 16],
+  };
+
   function playQuestions() {
-    return state.settings.playQuestions === 5 ? 5 : 10;
+    const q = Number(state.settings.playQuestions);
+    return VALID_PLAY_LENGTHS.includes(q) ? q : 10;
   }
 
   function unlockMin() {
     const q = playQuestions();
-    if (q === 5) return 5;
-    return state.settings.unlockMin === 5 ? 5 : 8;
+    const allowed = UNLOCK_OPTIONS_BY_LENGTH[q] || [5, 8];
+    const u = Number(state.settings.unlockMin);
+    if (allowed.includes(u)) return u;
+    return allowed[allowed.length - 1];
   }
 
   const STREAK_KEY = "hb-streak-v1";
@@ -2214,9 +2642,15 @@
       const styles = ["kid", "high", "soft", "default", "custom"];
       const langs = ["en", "zh", "both"];
       const speaks = ["sentence", "word"];
+      const qRaw = Number(data.playQuestions);
+      const q = VALID_PLAY_LENGTHS.includes(qRaw) ? qRaw : 10;
+      const allowedU = UNLOCK_OPTIONS_BY_LENGTH[q] || [5, 8];
+      const uRaw = Number(data.unlockMin);
+      const u = allowedU.includes(uRaw) ? uRaw : allowedU[allowedU.length - 1];
       state.settings = {
-        playQuestions: data.playQuestions === 5 ? 5 : 10,
-        unlockMin: data.unlockMin === 5 ? 5 : 8,
+        playQuestions: q,
+        unlockMin: u,
+        showChoiceLabels: data.showChoiceLabels === true,
         voiceStyle: styles.indexOf(data.voiceStyle) >= 0 ? data.voiceStyle : "kid",
         voiceURI: typeof data.voiceURI === "string" ? data.voiceURI : "",
         lang: langs.indexOf(data.lang) >= 0 ? data.lang : "en",
@@ -2224,8 +2658,6 @@
         parentGate: data.parentGate !== false,
         useParentVoice: data.useParentVoice !== false,
       };
-      // 5-question mode always unlocks at 5
-      if (state.settings.playQuestions === 5) state.settings.unlockMin = 5;
     } catch (_) {
       state.settings = Object.assign({}, DEFAULT_SETTINGS);
     }
@@ -2247,13 +2679,23 @@
       });
     }
     if (el.optUnlockMin) {
+      const allowedU = UNLOCK_OPTIONS_BY_LENGTH[q] || [5, 8];
       el.optUnlockMin.querySelectorAll("[data-unlock]").forEach((btn) => {
         const val = Number(btn.dataset.unlock);
-        btn.classList.toggle("active", val === u);
-        // Hide invalid combo: unlock 8 when play is 5
-        btn.hidden = q === 5 && val === 8;
-        btn.disabled = q === 5 && val === 8;
+        const valid = allowedU.includes(val);
+        btn.classList.toggle("active", valid && val === u);
+        btn.hidden = !valid;
+        btn.disabled = !valid;
       });
+    }
+    if (el.optChoiceLabels) {
+      const showLabels = state.settings.showChoiceLabels === true;
+      el.optChoiceLabels.querySelectorAll("[data-labels]").forEach((btn) => {
+        btn.classList.toggle("active", (btn.dataset.labels === "on") === showLabels);
+      });
+    }
+    if (el.choices) {
+      el.choices.classList.toggle("hide-choice-labels", state.settings.showChoiceLabels !== true);
     }
     if (el.optVoiceStyle) {
       el.optVoiceStyle.querySelectorAll("[data-voice]").forEach((btn) => {
@@ -2307,7 +2749,7 @@
       el.unlockNote.textContent =
         q === 5
           ? "5-question Play or Find: unlock prize with 5 correct"
-          : "Need this many correct in one 10-question Play or Find run";
+          : `Need this many correct in one ${q}-question Play or Find run`;
     }
     const bookSubs = document.querySelectorAll(".sticker-book-sub");
     bookSubs.forEach((node) => {
@@ -3135,9 +3577,12 @@
       el.play.classList.toggle("is-practice", !isPlayMode());
       el.play.classList.toggle("is-play-mode", isPlayMode() && !isFindMode());
       el.play.classList.toggle("is-find-mode", isFindMode());
+      el.play.classList.toggle("scene-home", isFindMode() && state.findSceneId === "home");
       el.play.classList.toggle("scene-playground", isFindMode() && state.findSceneId === "playground");
       el.play.classList.toggle("scene-kitchen", isFindMode() && state.findSceneId === "kitchen");
       el.play.classList.toggle("scene-closet", isFindMode() && state.findSceneId === "closet");
+      el.play.classList.toggle("scene-street", isFindMode() && state.findSceneId === "street");
+      el.play.classList.toggle("scene-picnic", isFindMode() && state.findSceneId === "picnic");
     }
     if (el.findScene) el.findScene.hidden = !isFindMode();
     if (el.choices) el.choices.hidden = isFindMode();
@@ -3165,6 +3610,7 @@
 
   function renderResultBar() {
     if (!el.resultBar) return;
+    el.resultBar.classList.toggle("result-bar-many", state.results.length > 10);
     el.resultBar.innerHTML = "";
     state.results.forEach((r, i) => {
       const slot = document.createElement("span");
@@ -4110,7 +4556,7 @@
     };
     state.lastRoundId = template.id;
     state.recentRoundIds.push(template.id);
-    if (state.recentRoundIds.length > 8) state.recentRoundIds.shift();
+    if (state.recentRoundIds.length > 24) state.recentRoundIds.shift();
     state.misses = 0;
     state.questionMissed = false;
     state.locked = false;
@@ -4136,6 +4582,8 @@
 
   function renderChoices() {
     el.choices.innerHTML = "";
+    const showLabels = state.settings.showChoiceLabels === true;
+    el.choices.classList.toggle("hide-choice-labels", !showLabels);
     if (!state.round) return;
     state.round.options.forEach((opt) => {
       const btn = document.createElement("button");
@@ -4144,9 +4592,6 @@
       btn.dataset.id = opt.id;
       const dispLabel = itemDisplayBoth(opt) || opt.label;
       btn.setAttribute("aria-label", dispLabel);
-      const label = document.createElement("span");
-      label.className = "choice-label";
-      label.textContent = dispLabel;
 
       const isColor = String(opt.id).indexOf("color-") === 0;
       const isNum = String(opt.id).indexOf("num-") === 0;
@@ -4193,7 +4638,12 @@
         em.textContent = opt.emoji || "⭐";
         btn.appendChild(em);
       }
-      btn.appendChild(label);
+      if (showLabels) {
+        const label = document.createElement("span");
+        label.className = "choice-label";
+        label.textContent = dispLabel;
+        btn.appendChild(label);
+      }
       btn.addEventListener("click", () => onChoice(opt.id, btn));
       el.choices.appendChild(btn);
     });
@@ -4211,7 +4661,10 @@
     if (!el.findProps) return;
     const scene = findScene();
     const hasBg = Boolean(scene.bg);
-    if (el.findScene) el.findScene.classList.toggle("has-room-bg", hasBg);
+    if (el.findScene) {
+      el.findScene.classList.toggle("has-room-bg", hasBg);
+      el.findScene.dataset.scene = scene.id;
+    }
     if (el.findRoomBg) {
       if (hasBg) {
         el.findRoomBg.src = scene.bg;
@@ -4222,18 +4675,15 @@
       }
     }
     el.findProps.innerHTML = "";
-    findPropList(scene).forEach((spot) => {
+    findPropList(scene).forEach((spot, index) => {
       const opt = itemById(spot.id);
       if (!opt) return;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "find-prop";
+      btn.className = `find-prop ${index % 2 === 1 ? "find-prop-alt" : ""}`;
       btn.dataset.id = spot.id;
+      btn.dataset.row = String(spot.row || (index < 4 ? 1 : 2));
       btn.setAttribute("aria-label", itemDisplayBoth(opt) || opt.label);
-      btn.style.left = `${spot.x || 0}%`;
-      btn.style.top = `${spot.y || 0}%`;
-      btn.style.width = `${spot.w || 16}%`;
-      btn.style.height = `${spot.h || 16}%`;
       if (opt.icon) {
         const img = document.createElement("img");
         img.className = "find-prop-icon";
@@ -4253,6 +4703,11 @@
           }));
         };
         btn.appendChild(img);
+      } else {
+        btn.appendChild(Object.assign(document.createElement("span"), {
+          className: "find-prop-emoji",
+          textContent: opt.emoji || "⭐",
+        }));
       }
       btn.addEventListener("click", () => onFindProp(spot.id, btn));
       el.findProps.appendChild(btn);
@@ -4481,6 +4936,7 @@
 
     if (el.scoreSummary) el.scoreSummary.hidden = false;
     if (el.resultBarFinal) {
+      el.resultBarFinal.classList.toggle("result-bar-many", state.results.length > 10);
       el.resultBarFinal.innerHTML = "";
       state.results.forEach((r) => {
         const slot = document.createElement("span");
@@ -4491,7 +4947,7 @@
     }
     if (el.scoreLine) el.scoreLine.textContent = `${rights} / ${total} correct`;
     if (el.celebrateTitle) {
-      const almost = total === 5 ? 4 : 7;
+      const almost = Math.ceil(total * 0.7);
       el.celebrateTitle.textContent =
         rights === total ? "Perfect!" : rights >= almost ? "Great job!" : "Nice try!";
     }
@@ -5357,9 +5813,12 @@ sfxClick();
       const btn = e.target.closest("[data-questions]");
       if (!btn) return;
       const q = Number(btn.dataset.questions);
-      if (q !== 5 && q !== 10) return;
+      if (!VALID_PLAY_LENGTHS.includes(q)) return;
       state.settings.playQuestions = q;
-      if (q === 5) state.settings.unlockMin = 5;
+      const allowedU = UNLOCK_OPTIONS_BY_LENGTH[q] || [5, 8];
+      if (!allowedU.includes(Number(state.settings.unlockMin))) {
+        state.settings.unlockMin = allowedU[allowedU.length - 1];
+      }
       saveSettings();
       applySettingsToUI();
       sfxClick();
@@ -5370,11 +5829,22 @@ sfxClick();
       const btn = e.target.closest("[data-unlock]");
       if (!btn || btn.disabled || btn.hidden) return;
       const u = Number(btn.dataset.unlock);
-      if (u !== 5 && u !== 8) return;
-      if (playQuestions() === 5 && u === 8) return;
+      const allowedU = UNLOCK_OPTIONS_BY_LENGTH[playQuestions()] || [5, 8];
+      if (!allowedU.includes(u)) return;
       state.settings.unlockMin = u;
       saveSettings();
       applySettingsToUI();
+      sfxClick();
+    });
+  }
+  if (el.optChoiceLabels) {
+    el.optChoiceLabels.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-labels]");
+      if (!btn) return;
+      state.settings.showChoiceLabels = btn.dataset.labels === "on";
+      saveSettings();
+      applySettingsToUI();
+      if (state.round && !isFindMode()) renderChoices();
       sfxClick();
     });
   }

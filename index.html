@@ -193,21 +193,29 @@
           <h2 class="pick-title">Where to look?</h2>
           <p class="pick-sub">Tap a room</p>
           <div class="category-grid scene-grid" id="scene-grid" role="group" aria-label="Rooms">
-            <button class="category-card" type="button" data-scene="home" aria-label="Home">
+            <button class="category-card scene-card-home" type="button" data-scene="home" aria-label="Home">
               <span class="category-emoji" aria-hidden="true">🏠</span>
               <span class="category-name">Home</span>
             </button>
-            <button class="category-card" type="button" data-scene="playground" aria-label="Playground">
+            <button class="category-card scene-card-playground" type="button" data-scene="playground" aria-label="Playground">
               <span class="category-emoji" aria-hidden="true">🎠</span>
               <span class="category-name">Playground</span>
             </button>
-            <button class="category-card" type="button" data-scene="kitchen" aria-label="Kitchen">
+            <button class="category-card scene-card-kitchen" type="button" data-scene="kitchen" aria-label="Kitchen">
               <span class="category-emoji" aria-hidden="true">🍳</span>
               <span class="category-name">Kitchen</span>
             </button>
-            <button class="category-card" type="button" data-scene="closet" aria-label="Closet">
+            <button class="category-card scene-card-closet" type="button" data-scene="closet" aria-label="Closet">
               <span class="category-emoji" aria-hidden="true">👗</span>
               <span class="category-name">Closet</span>
+            </button>
+            <button class="category-card scene-card-street" type="button" data-scene="street" aria-label="Street">
+              <span class="category-emoji" aria-hidden="true">🚗</span>
+              <span class="category-name">Street</span>
+            </button>
+            <button class="category-card scene-card-picnic" type="button" data-scene="picnic" aria-label="Picnic">
+              <span class="category-emoji" aria-hidden="true">🍓</span>
+              <span class="category-name">Picnic</span>
             </button>
           </div>
         </div>
@@ -395,6 +403,8 @@
             <div class="settings-options" id="opt-play-length" role="group" aria-label="Play length">
               <button class="settings-chip" type="button" data-questions="5">5 questions</button>
               <button class="settings-chip active" type="button" data-questions="10">10 questions</button>
+              <button class="settings-chip" type="button" data-questions="15">15 questions</button>
+              <button class="settings-chip" type="button" data-questions="20">20 questions</button>
             </div>
           </div>
 
@@ -404,6 +414,17 @@
             <div class="settings-options" id="opt-unlock-min" role="group" aria-label="Unlock minimum">
               <button class="settings-chip" type="button" data-unlock="5">5 correct</button>
               <button class="settings-chip active" type="button" data-unlock="8">8 correct</button>
+              <button class="settings-chip" type="button" data-unlock="12" hidden>12 correct</button>
+              <button class="settings-chip" type="button" data-unlock="16" hidden>16 correct</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <h3 class="settings-label">Answer words</h3>
+            <p class="settings-note">Hide words below answer pictures so kids match by listening</p>
+            <div class="settings-options" id="opt-choice-labels" role="group" aria-label="Answer words">
+              <button class="settings-chip active" type="button" data-labels="off">Hide words ★</button>
+              <button class="settings-chip" type="button" data-labels="on">Show words</button>
             </div>
           </div>
 
