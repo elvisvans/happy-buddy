@@ -3878,3 +3878,14 @@ button.music-row.unlocked:active {
     padding: 7px;
   }
 }
+
+/* Hide feeling icon (and zzz) beside buddy while asking a question */
+.screen-play.is-asking .feeling-badge,
+.screen-play.is-asking .zzz-float {
+  display: none !important;
+}
+
+/* On feeling-identification questions, also hide the feeling text chip until answered */
+.screen-play.is-asking.is-feeling-quiz .feeling-chip {
+  visibility: hidden;
+}

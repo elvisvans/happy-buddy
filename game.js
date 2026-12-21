@@ -4561,6 +4561,14 @@
     state.questionMissed = false;
     state.locked = false;
 
+    const isFeelingQuiz = options.some(
+      (o) => o && FEELING_BADGE[String(o.label || "").toLowerCase()]
+    );
+    if (el.play) {
+      el.play.classList.add("is-asking");
+      el.play.classList.toggle("is-feeling-quiz", isFeelingQuiz);
+    }
+
     setFeeling(state.round.feeling);
     el.promptText.textContent = prompt;
     renderChoices();
@@ -4834,6 +4842,10 @@
 
     if (correct) {
       lockChoices(true);
+      if (el.play) {
+        el.play.classList.remove("is-asking");
+        el.play.classList.remove("is-feeling-quiz");
+      }
       btn.classList.add("correct-flash");
       el.buddy.classList.remove("react-wrong");
       const feelingBefore = state.round.feeling;
@@ -5650,6 +5662,10 @@ sfxClick();
     }
     updateLevelChip();
     updatePracticeHud();
+    if (el.play) {
+      el.play.classList.add("is-asking");
+      el.play.classList.remove("is-feeling-quiz");
+    }
     if (state.musicOn) startMusic(true);
     showScreen("play");
     if (el.scoreSummary) el.scoreSummary.hidden = true;
