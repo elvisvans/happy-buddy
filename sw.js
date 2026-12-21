@@ -1,5 +1,5 @@
 /* Happy Buddy service worker — offline cache for iPad / PWA */
-const CACHE = "happy-buddy-v16";
+const CACHE = "happy-buddy-v17";
 const CORE = [
   "./",
   "./index.html",

@@ -4509,3 +4509,29 @@ button.music-row.unlocked:active {
 .screen-play.is-find-mode.scene-zoo .room {
   background: #d3ecc4;
 }
+
+/* Uniform large sizes for Tap & Talk animal/world icons & emojis + Find emoji items */
+.talk-icon {
+  width: 66px;
+  height: 66px;
+}
+
+.talk-animal-icon {
+  width: 68px;
+  height: 68px;
+}
+
+.talk-card .emoji:not(.num-big) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  font-size: 3.35rem;
+  line-height: 1;
+}
+
+.screen-play.is-find-mode .find-prop-emoji {
+  font-size: clamp(2.35rem, 7vw, 3.4rem);
+  line-height: 1;
+}
