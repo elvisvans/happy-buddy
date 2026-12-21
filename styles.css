@@ -3889,3 +3889,572 @@ button.music-row.unlocked:active {
 .screen-play.is-asking.is-feeling-quiz .feeling-chip {
   visibility: hidden;
 }
+
+/* —— Happy Buddy v15 upgrades: 4-Year-Old Curriculum, Math Visuals, Literacy Cards & Word Builder —— */
+
+/* 3-card mini-mode row on Title screen */
+.mini-mode-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mini-mode-row-3 .mode-card-mini {
+  padding: 10px 6px;
+}
+
+.mini-mode-row-3 .mode-name {
+  font-size: 0.95rem;
+}
+
+.mini-mode-row-3 .mode-desc {
+  font-size: 0.72rem;
+}
+
+.mode-card-builder {
+  background: linear-gradient(180deg, #fff1d6, #ffd2a6);
+  border-color: rgba(242, 160, 82, 0.45);
+}
+
+/* Category & Scene grids (scroll-friendly on small phones) */
+.screen-category,
+.screen-scene {
+  overflow-y: auto;
+  justify-content: safe center;
+}
+
+.category-card-new {
+  background: linear-gradient(180deg, #fffdf6, #fff0d6);
+  border-color: rgba(255, 179, 71, 0.36);
+}
+
+.category-char {
+  font-family: "Fredoka", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 700;
+  color: #d95d39;
+}
+
+/* New Find scene themes: Weather & Classroom */
+.scene-card-weather {
+  background: linear-gradient(180deg, #e7f6ff, #fff2d6);
+  border-color: rgba(114, 186, 240, 0.45);
+}
+
+.scene-card-classroom {
+  background: linear-gradient(180deg, #fff6e5, #dcefe4);
+  border-color: rgba(108, 172, 138, 0.45);
+}
+
+.screen-play.is-find-mode.scene-weather .room {
+  background: #cdeafd;
+}
+
+.screen-play.is-find-mode.scene-classroom .room {
+  background: #f0e3cc;
+}
+
+/* Visual Question Stage (Math, Counting, Patterns, Clocks, Picture/Letter prompts) */
+.screen-play.has-visual .buddy-stage {
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.screen-play.has-visual .buddy {
+  width: min(26vw, 108px);
+  height: min(26vw, 108px);
+}
+
+.screen-play.has-visual .animal-main {
+  width: min(24vw, 96px);
+  max-height: 96px;
+}
+
+.screen-play.has-visual .feeling-chip {
+  display: none;
+}
+
+.question-visual[hidden] {
+  display: none !important;
+}
+
+.question-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 520px;
+  margin: 4px auto;
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 3px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 6px 16px rgba(61, 44, 41, 0.1);
+}
+
+.qv-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.qv-icon-sm {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.qv-icon-lg {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+}
+
+.qv-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.qv-picture-card .qv-emoji {
+  font-size: 3.4rem;
+}
+
+.qv-count-grid {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 6px 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.qv-count-grid.qv-count-many .qv-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.qv-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.qv-item.qv-taken {
+  opacity: 0.36;
+}
+
+.qv-item.qv-taken::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #e84c5c;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.qv-math-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.qv-math-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 145px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: #fff5e2;
+  border: 2px solid #f4dbb0;
+}
+
+.qv-op {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d95d39;
+}
+
+.qv-sub-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.qv-sub-pill {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ffe9d6;
+  color: #c24b2a;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.qv-pattern-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.qv-pattern-tile {
+  width: 44px;
+  height: 44px;
+  flex: 0 1 44px;
+  border-radius: 14px;
+  background: #fff6e6;
+  border: 2px solid #efd9b4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qv-pattern-tile .shape-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.qv-pattern-q {
+  background: #fff0b8;
+  border: 3px dashed #f09d2a;
+  color: #d96a1c;
+  font-size: 1.45rem;
+  font-weight: 700;
+  animation: find-hint-pulse 1.1s ease-in-out infinite;
+}
+
+.qv-color-dot {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.qv-color-dot[data-id="color-red"] { background: #e85d4c; }
+.qv-color-dot[data-id="color-blue"] { background: #4c8de8; }
+.qv-color-dot[data-id="color-yellow"] { background: #f5d142; }
+.qv-color-dot[data-id="color-green"] { background: #4cbf6a; }
+.qv-color-dot[data-id="color-orange"] { background: #f08a2a; }
+.qv-color-dot[data-id="color-pink"] { background: #f27ab0; }
+.qv-color-dot[data-id="color-purple"] { background: #9b6bdb; }
+.qv-color-dot[data-id="color-brown"] { background: #a36b3e; }
+.qv-color-dot[data-id="color-black"] { background: #333; }
+.qv-color-dot[data-id="color-white"] { background: #f7f7f7; border-color: #ccc; }
+
+.qv-clock-svg {
+  width: 108px;
+  height: 108px;
+  display: block;
+}
+
+.qv-big-letter {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #3d2c29;
+  padding: 6px 26px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff6d6, #ffe3a8);
+  border: 3px solid #f5c26b;
+}
+
+/* Ten-Frame dots for Numbers 11-20 */
+.num-tenframes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.num-dots-ten {
+  gap: 3px;
+  padding: 3px 5px;
+  border-radius: 8px;
+  background: rgba(61, 44, 41, 0.05);
+}
+
+.num-dots-ten .num-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.num-dot.num-dot-extra {
+  background: #38b2ac;
+}
+
+/* Shape SVG choice & Talk cards */
+.shape-svg-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shape-svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  filter: drop-shadow(0 3px 0 rgba(61, 44, 41, 0.1));
+}
+
+.choices.hide-choice-labels .shape-svg {
+  width: 74px;
+  height: 74px;
+}
+
+.talk-card .shape-svg {
+  width: 52px;
+  height: 52px;
+}
+
+/* Chinese Character, ABC Phonics Letter, & English Word Choice Cards */
+.zh-char-big {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Fredoka", sans-serif;
+  font-size: clamp(2.4rem, 9vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #3d2c29;
+}
+
+.abc-letter-big {
+  font-size: clamp(2.5rem, 9vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #2f5fb8;
+}
+
+.en-word-big {
+  font-size: clamp(1.45rem, 5.5vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: #3d2c29;
+}
+
+.choice.char-choice {
+  background: linear-gradient(180deg, #fffdf8, #fff1df);
+}
+
+.choice.letter-choice {
+  background: linear-gradient(180deg, #f8fbff, #e4f0ff);
+}
+
+.choice.word-choice {
+  background: linear-gradient(180deg, #f9fff8, #e4f7e8);
+}
+
+/* Tap & Talk new Chinese & Phonics cards */
+.talk-tabs {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  padding-bottom: 4px;
+}
+
+.talk-tab {
+  flex-shrink: 0;
+}
+
+.talk-char-big {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #3d2c29;
+}
+
+.talk-letter-big {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #2f5fb8;
+}
+
+.talk-char-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* —— Word Builder Mini-Game Screen —— */
+.screen-builder {
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.builder-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 4px 18px;
+}
+
+.builder-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 20px;
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 4px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 24px var(--shadow);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.builder-card.builder-win-flash {
+  border-color: #46c46a;
+  background: #ecffef;
+}
+
+.builder-say {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.builder-picture {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.builder-pic-icon {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+}
+
+.builder-picture .qv-emoji {
+  font-size: 4rem;
+}
+
+.builder-clue {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.builder-slots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.builder-slot {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  border: 3px dashed #dfbe92;
+  background: #fff7e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3d2c29;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.builder-slot.next {
+  border-color: #ff9f43;
+  background: #fff1d2;
+  box-shadow: 0 0 0 4px rgba(255, 159, 67, 0.22);
+}
+
+.builder-slot.filled {
+  border-style: solid;
+  border-color: #46c46a;
+  background: #e8fbea;
+  transform: scale(1.04);
+}
+
+.builder-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.builder-tile {
+  min-height: 76px;
+  border-radius: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  background: var(--cream);
+  box-shadow: 0 7px 0 var(--shadow);
+  font-family: "Fredoka", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #3d2c29;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.12s ease;
+}
+
+.builder-tile-en {
+  color: #2f5fb8;
+}
+
+.builder-tile:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--shadow);
+}
+
+.builder-tile.used {
+  opacity: 0.28;
+  transform: scale(0.94);
+  box-shadow: none;
+}
+
+.builder-tile.wrong-flash {
+  border-color: #e85a71;
+  background: #ffecee;
+  animation: choice-no 0.35s ease;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .screen-play.has-visual .buddy {
+    width: 68px;
+    height: 68px;
+  }
+
+  .screen-play.has-visual .animal-main {
+    width: 60px;
+    max-height: 60px;
+  }
+
+  .question-visual {
+    padding: 6px 10px;
+  }
+
+  .qv-clock-svg {
+    width: 78px;
+    height: 78px;
+  }
+}

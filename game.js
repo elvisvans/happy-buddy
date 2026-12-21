@@ -7,8 +7,17 @@
   const MUSIC_STORAGE_KEY = "hb-music-v1";
   const STICKERS_PER_PAGE = 9;
 
+  const HB4 = window.HB_4YO || {};
+
   const CATEGORIES = {
     all: { id: "all", label: "All" },
+    numbers: { id: "numbers", label: "Math 1-20" },
+    shapes: { id: "shapes", label: "Shapes" },
+    chinese: { id: "chinese", label: "中文認字" },
+    phonics: { id: "phonics", label: "ABC Phonics" },
+    words: { id: "words", label: "Read Words" },
+    logic: { id: "logic", label: "Logic" },
+    world: { id: "world", label: "Body & Sky" },
     food: { id: "food", label: "Food" },
     feelings: { id: "feelings", label: "Feelings" },
     home: { id: "home", label: "Home" },
@@ -16,7 +25,6 @@
     treats: { id: "treats", label: "Animal treats" },
     clothes: { id: "clothes", label: "Clothes" },
     colors: { id: "colors", label: "Colors" },
-    numbers: { id: "numbers", label: "Numbers" },
   };
 
   const FIND_SCENES = {
@@ -116,6 +124,38 @@
         { id: "gift", row: 2 },
       ],
     },
+    weather: {
+      id: "weather",
+      label: "Weather",
+      labelZh: "天氣",
+      bg: "assets/rooms/find-weather.svg",
+      props: [
+        { id: "sun", row: 1 },
+        { id: "cloud", row: 1 },
+        { id: "rainbow", row: 1 },
+        { id: "star", row: 1 },
+        { id: "rain", row: 2 },
+        { id: "snow", row: 2 },
+        { id: "umbrella", row: 2 },
+        { id: "moon", row: 2 },
+      ],
+    },
+    classroom: {
+      id: "classroom",
+      label: "Classroom",
+      labelZh: "教室",
+      bg: "assets/rooms/find-classroom.svg",
+      props: [
+        { id: "clock", row: 1 },
+        { id: "book", row: 1 },
+        { id: "pencil", row: 1 },
+        { id: "star", row: 1 },
+        { id: "bag", row: 2 },
+        { id: "chair", row: 2 },
+        { id: "glasses", row: 2 },
+        { id: "apple", row: 2 },
+      ],
+    },
   };
 
   const DEFAULT_SETTINGS = {
@@ -125,6 +165,8 @@
     voiceStyle: "kid", // kid | high | soft | default | custom
     voiceURI: "", // SpeechSynthesisVoice.voiceURI when custom
     lang: "en", // en | zh | both
+    zhScript: "trad", // trad | simp
+    zhDialect: "mandarin", // mandarin | cantonese
     speakStyle: "sentence", // sentence | word
     parentGate: true, // lock Settings with 1-2-3 gate (Reset is always gated)
     useParentVoice: true, // play custom recorded praise clips when available
@@ -274,6 +316,7 @@
     "num-1": "一", "num-2": "二", "num-3": "三", "num-4": "四", "num-5": "五",
     "num-6": "六", "num-7": "七", "num-8": "八", "num-9": "九", "num-10": "十",
   };
+  if (HB4.EXTRA_ITEM_ZH) Object.assign(ITEM_ZH, HB4.EXTRA_ITEM_ZH);
 
   const FEELING_ZH = {
     happy: "开心",
@@ -428,6 +471,7 @@
     { id: "num-9", label: "Nine", emoji: "9" },
     { id: "num-10", label: "Ten", emoji: "10" },
   ];
+  if (Array.isArray(HB4.EXTRA_ITEMS)) ITEMS.push(...HB4.EXTRA_ITEMS);
 
   const MOTION_BY_ANSWER = {
     banana: "act-eat",
@@ -2245,6 +2289,7 @@
     { id: "pig-watermelon", category: "treats", feeling: "hungry", prompt: "Oink! Pig wants a big juicy summer fruit!", promptZh: "哼哼！小猪想吃大大多汁的夏天水果！", praise: "Oink oink! Juicy watermelon!", praiseZh: "哼哼！好甜的西瓜！", correctPool: ["watermelon"], wrongPool: ["shoes", "lamp", "key", "gloves"], animals: ["pig"] },
     { id: "pig-strawberry", category: "treats", feeling: "hungry", prompt: "Pig loves pink and red snacks! Find the sweet berry!", promptZh: "小猪爱吃红彤彤的甜甜果子！", praise: "Oink! Sweet strawberry for Pig!", praiseZh: "哼哼！给小猪吃草莓！", correctPool: ["strawberry"], wrongPool: ["car", "door", "brush", "clock"], animals: ["pig"] },
   ];
+  if (Array.isArray(HB4.EXTRA_ROUNDS)) ROUND_TEMPLATES.push(...HB4.EXTRA_ROUNDS);
 
   const el = {
     title: document.getElementById("screen-title"),
@@ -2259,12 +2304,27 @@
     settings: document.getElementById("screen-settings"),
     memory: document.getElementById("screen-memory"),
     talk: document.getElementById("screen-talk"),
+    builder: document.getElementById("screen-builder"),
     titleBuddy: document.getElementById("title-buddy"),
     btnModePlay: document.getElementById("btn-mode-play"),
     btnModePractice: document.getElementById("btn-mode-practice"),
     btnModeFind: document.getElementById("btn-mode-find"),
     btnModeMemory: document.getElementById("btn-mode-memory"),
+    btnModeBuilder: document.getElementById("btn-mode-builder"),
     btnModeTalk: document.getElementById("btn-mode-talk"),
+    btnBuilderBack: document.getElementById("btn-builder-back"),
+    btnBuilderRestart: document.getElementById("btn-builder-restart"),
+    btnBuilderSay: document.getElementById("btn-builder-say"),
+    builderModeBar: document.getElementById("builder-mode-bar"),
+    builderProgressChip: document.getElementById("builder-progress-chip"),
+    builderPicture: document.getElementById("builder-picture"),
+    builderClue: document.getElementById("builder-clue"),
+    builderSlots: document.getElementById("builder-slots"),
+    builderTiles: document.getElementById("builder-tiles"),
+    builderCard: document.getElementById("builder-card"),
+    builderSub: document.getElementById("builder-sub"),
+    builderHint: document.getElementById("builder-hint"),
+    questionVisual: document.getElementById("question-visual"),
     btnStickers: document.getElementById("btn-stickers"),
     btnMusicLib: document.getElementById("btn-music-lib"),
     btnSettings: document.getElementById("btn-settings"),
@@ -2332,6 +2392,8 @@
     optChoiceLabels: document.getElementById("opt-choice-labels"),
     optVoiceStyle: document.getElementById("opt-voice-style"),
     optLang: document.getElementById("opt-lang"),
+    optZhScript: document.getElementById("opt-zh-script"),
+    optZhDialect: document.getElementById("opt-zh-dialect"),
     optSpeakStyle: document.getElementById("opt-speak-style"),
     btnLang: document.getElementById("btn-lang"),
     langLabel: document.getElementById("lang-label"),
@@ -2441,6 +2503,16 @@
       locked: false,
     },
     talkCat: "animals",
+    builder: {
+      mode: "zh", // "zh" | "en"
+      deck: [],
+      index: 0,
+      goal: 5,
+      current: null,
+      picked: [],
+      tiles: [],
+      locked: false,
+    },
     /** @type {{ id: string, label: string, url: string, blob?: Blob }[]} */
     parentClips: [],
     parentClipAudio: null,
@@ -2462,54 +2534,83 @@
     return state.settings.lang || "en";
   }
 
+  function zhScript() {
+    return state.settings.zhScript === "simp" ? "simp" : "trad";
+  }
+
+  function zhDialect() {
+    return state.settings.zhDialect === "cantonese" ? "cantonese" : "mandarin";
+  }
+
+  function fmtZh(text) {
+    if (typeof HB4.formatZh === "function") return HB4.formatZh(text, zhScript());
+    return String(text || "");
+  }
+
   function animalDisplayName() {
     const a = animal();
-    if (langMode() === "zh") return ANIMAL_ZH[a.id] || a.name;
+    if (langMode() === "zh") return fmtZh(ANIMAL_ZH[a.id] || a.name);
     return a.name;
   }
 
   function itemLabel(item) {
     if (!item) return "";
-    if (langMode() === "zh") return ITEM_ZH[item.id] || item.label;
+    if (item.cardType === "zh-char") {
+      return zhScript() === "simp" ? (item.charSimp || item.label) : (item.charTrad || item.label);
+    }
+    if (langMode() === "zh") return fmtZh(ITEM_ZH[item.id] || item.label);
     return item.label;
   }
 
   function zhLine(template, correctId) {
-    const name = ANIMAL_ZH[state.animalId] || animal().name;
+    const name = fmtZh(ANIMAL_ZH[state.animalId] || animal().name);
     if (template && template.promptZh) {
-      return String(template.promptZh).replace(/\{name\}/g, name);
+      return fmtZh(String(template.promptZh).replace(/\{name\}/g, name));
     }
-    const word = ITEM_ZH[correctId] || ((itemById(correctId) || {}).label) || "";
+    const word = fmtZh(ITEM_ZH[correctId] || ((itemById(correctId) || {}).label) || "");
     const id = (template && template.id) || "";
-    if (id === "hungry") return name + "饿了。给食物！";
-    if (id === "hungry-fruit") return name + "想吃水果。哪个水果？";
-    if (id === "thirsty") return name + "渴了。给饮料！";
-    if (id === "thirsty-milk") return name + "想喝牛奶。找牛奶！";
-    if (id === "sleepy") return name + "困了。该睡觉了！";
-    if (id === "sad") return name + "难过。给个抱抱！";
-    if (id === "happy-play") return name + "很开心！我们玩吧！";
-    if (id === "happy-ball") return "把球传给" + name + "！";
-    if (String(correctId).indexOf("color-") === 0) return "找出" + word + "！";
-    if (String(correctId).indexOf("num-") === 0) return "找出数字 " + word + "！";
-    if (word) return "找出" + word + "！";
-    return name + "，来玩吧！";
+    if (id === "hungry") return fmtZh(name + "饿了。给食物！");
+    if (id === "hungry-fruit") return fmtZh(name + "想吃水果。哪个水果？");
+    if (id === "thirsty") return fmtZh(name + "渴了。给饮料！");
+    if (id === "thirsty-milk") return fmtZh(name + "想喝牛奶。找牛奶！");
+    if (id === "sleepy") return fmtZh(name + "困了。该睡觉了！");
+    if (id === "sad") return fmtZh(name + "难过。给个抱抱！");
+    if (id === "happy-play") return fmtZh(name + "很开心！我们玩吧！");
+    if (id === "happy-ball") return fmtZh("把球传给" + name + "！");
+    if (String(correctId).indexOf("color-") === 0) return fmtZh("找出" + word + "！");
+    if (String(correctId).indexOf("num-") === 0) return fmtZh("找出数字 " + word + "！");
+    if (word) return fmtZh("找出" + word + "！");
+    return fmtZh(name + "，来玩吧！");
   }
 
   function zhPraise(correctId) {
-    const word = ITEM_ZH[correctId] || ((itemById(correctId) || {}).label) || "";
-    return word ? ("对了！" + word + "！") : "好棒！";
+    const word = fmtZh(ITEM_ZH[correctId] || ((itemById(correctId) || {}).label) || "");
+    return fmtZh(word ? ("对了！" + word + "！") : "好棒！");
   }
 
   function localizeRoundText(template, correctId, englishPrompt, englishPraise) {
     const mode = langMode();
     const enP = String(englishPrompt || "").replace(/\{name\}/g, animal().name);
     const enA = String(englishPraise || "").replace(/\{name\}/g, animal().name);
-    const zhName = ANIMAL_ZH[state.animalId] || animal().name;
+    const zhName = fmtZh(ANIMAL_ZH[state.animalId] || animal().name);
     const zhP = zhLine(template, correctId);
     const zhA =
       template && template.praiseZh
-        ? String(template.praiseZh).replace(/\{name\}/g, zhName)
+        ? fmtZh(String(template.praiseZh).replace(/\{name\}/g, zhName))
         : zhPraise(correctId);
+    if (template && template.speakZhAlways) {
+      if (mode === "zh") {
+        return { prompt: zhP, praise: zhA, promptEn: enP, promptZh: zhP, praiseEn: enA, praiseZh: zhA };
+      }
+      return {
+        prompt: fmtZh(enP) + "  " + zhP,
+        praise: fmtZh(enA) + "  " + zhA,
+        promptEn: fmtZh(enP),
+        promptZh: zhP,
+        praiseEn: fmtZh(enA),
+        praiseZh: zhA,
+      };
+    }
     if (mode === "en") {
       return { prompt: enP, praise: enA, promptEn: enP, promptZh: zhP, praiseEn: enA, praiseZh: zhA };
     }
@@ -2528,7 +2629,13 @@
 
   function itemDisplayBoth(item) {
     if (!item) return "";
-    const zh = ITEM_ZH[item.id];
+    if (item.cardType === "zh-char") {
+      return zhScript() === "simp" ? (item.charSimp || item.label) : (item.charTrad || item.label);
+    }
+    if (item.cardType === "letter" || item.cardType === "en-word") {
+      return item.label;
+    }
+    const zh = ITEM_ZH[item.id] ? fmtZh(ITEM_ZH[item.id]) : "";
     if (langMode() === "zh") return zh || item.label;
     if (langMode() === "both" && zh) return `${item.label} · ${zh}`;
     return item.label;
@@ -2654,6 +2761,8 @@
         voiceStyle: styles.indexOf(data.voiceStyle) >= 0 ? data.voiceStyle : "kid",
         voiceURI: typeof data.voiceURI === "string" ? data.voiceURI : "",
         lang: langs.indexOf(data.lang) >= 0 ? data.lang : "en",
+        zhScript: data.zhScript === "simp" ? "simp" : "trad",
+        zhDialect: data.zhDialect === "cantonese" ? "cantonese" : "mandarin",
         speakStyle: speaks.indexOf(data.speakStyle) >= 0 ? data.speakStyle : "sentence",
         parentGate: data.parentGate !== false,
         useParentVoice: data.useParentVoice !== false,
@@ -2719,6 +2828,16 @@
     if (el.optLang) {
       el.optLang.querySelectorAll("[data-lang]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === langMode());
+      });
+    }
+    if (el.optZhScript) {
+      el.optZhScript.querySelectorAll("[data-script]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.script === zhScript());
+      });
+    }
+    if (el.optZhDialect) {
+      el.optZhDialect.querySelectorAll("[data-dialect]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.dialect === zhDialect());
       });
     }
     if (el.optSpeakStyle) {
@@ -3113,6 +3232,7 @@
       settings: el.settings,
       memory: el.memory,
       talk: el.talk,
+      builder: el.builder,
     };
     Object.entries(map).forEach(([key, node]) => {
       if (!node) return;
@@ -3583,6 +3703,13 @@
       el.play.classList.toggle("scene-closet", isFindMode() && state.findSceneId === "closet");
       el.play.classList.toggle("scene-street", isFindMode() && state.findSceneId === "street");
       el.play.classList.toggle("scene-picnic", isFindMode() && state.findSceneId === "picnic");
+      el.play.classList.toggle("scene-weather", isFindMode() && state.findSceneId === "weather");
+      el.play.classList.toggle("scene-classroom", isFindMode() && state.findSceneId === "classroom");
+    }
+    if (el.questionVisual && isFindMode()) {
+      el.questionVisual.hidden = true;
+      el.questionVisual.innerHTML = "";
+      if (el.play) el.play.classList.remove("has-visual");
     }
     if (el.findScene) el.findScene.hidden = !isFindMode();
     if (el.choices) el.choices.hidden = isFindMode();
@@ -3640,11 +3767,18 @@
     return {
       id: c.id,
       label: c.label,
+      cardType: c.cardType || null,
+      charTrad: c.charTrad || null,
+      charSimp: c.charSimp || null,
+      shape: c.shape || base.shape || null,
+      color: c.color || base.color || null,
       emoji: c.emoji || (feelIcon && feelIcon.emoji) || base.emoji || "⭐",
-      icon: (feelIcon && feelIcon.icon) || base.icon || null,
-      cdn: feelIcon
-        ? `https://unpkg.com/openmoji@15.0.0/color/svg/${feelIcon.code}.svg`
-        : base.cdn || null,
+      icon: c.cardType ? null : ((feelIcon && feelIcon.icon) || base.icon || null),
+      cdn: c.cardType
+        ? null
+        : feelIcon
+          ? `https://unpkg.com/openmoji@15.0.0/color/svg/${feelIcon.code}.svg`
+          : base.cdn || null,
     };
   }
 
@@ -3885,7 +4019,7 @@
     if (fx) {
       fx.className = `motion-fx show fx-${motion}`;
       const item = itemById(correctId);
-      if (item && (motion === "act-eat" || motion === "act-drink" || motion === "act-play" || motion === "act-hug")) {
+      if (item && item.icon && (motion === "act-eat" || motion === "act-drink" || motion === "act-play" || motion === "act-hug")) {
         const img = document.createElement("img");
         img.src = item.icon;
         img.alt = "";
@@ -3910,6 +4044,23 @@
   }
 
   function findZhVoice(voicesNow) {
+    if (zhDialect() === "cantonese") {
+      return (
+        voicesNow.find((v) => /^(zh(-|_)hk|yue)/i.test(v.lang || "")) ||
+        voicesNow.find((v) => /cantonese|sin-ji|sinji|hiugaai|wanlung|hong kong/i.test(v.name || "")) ||
+        voicesNow.find((v) => /^zh/i.test(v.lang || "")) ||
+        null
+      );
+    }
+    if (zhScript() === "trad") {
+      return (
+        voicesNow.find((v) => /^zh(-|_)tw/i.test(v.lang || "")) ||
+        voicesNow.find((v) => /meijia|hsiaochen|yating|taiwan/i.test(v.name || "")) ||
+        voicesNow.find((v) => /^zh(-|_)cn/i.test(v.lang || "")) ||
+        voicesNow.find((v) => /^zh/i.test(v.lang || "")) ||
+        null
+      );
+    }
     return (
       voicesNow.find((v) => /^zh(-|_)cn/i.test(v.lang || "")) ||
       voicesNow.find((v) => /^zh/i.test(v.lang || "")) ||
@@ -3922,7 +4073,7 @@
     const preset = getVoicePreset();
     const u = new SpeechSynthesisUtterance(text);
     if (isZh) {
-      u.lang = "zh-CN";
+      u.lang = zhDialect() === "cantonese" ? "zh-HK" : zhScript() === "trad" ? "zh-TW" : "zh-CN";
       const zh = findZhVoice(voicesNow);
       if (zh) {
         state._zhVoice = zh;
@@ -4029,6 +4180,12 @@
         );
         return;
       }
+    }
+
+    // Always speak Chinese voice for Chinese literacy rounds even when global lang is EN
+    if (o.forceZh) {
+      speakQueue([{ text: o.zh || text, lang: "zh" }], o.onDone);
+      return;
     }
 
     if (o.en || o.zh) {
@@ -4187,10 +4344,11 @@
 
   function setFeeling(feeling) {
     el.buddy.dataset.feeling = feeling;
+    const feelZh = FEELING_ZH[feeling] ? fmtZh(FEELING_ZH[feeling]) : "";
     if (langMode() === "zh") {
-      el.feelingChip.textContent = FEELING_ZH[feeling] || feeling;
-    } else if (langMode() === "both" && FEELING_ZH[feeling]) {
-      el.feelingChip.textContent = `${feeling} · ${FEELING_ZH[feeling]}`;
+      el.feelingChip.textContent = feelZh || feeling;
+    } else if (langMode() === "both" && feelZh) {
+      el.feelingChip.textContent = `${feeling} · ${feelZh}`;
     } else {
       el.feelingChip.textContent = feeling;
     }
@@ -4551,6 +4709,8 @@
       promptZh: localized.promptZh,
       praiseEn: localized.praiseEn,
       praiseZh: localized.praiseZh,
+      speakZhAlways: Boolean(template.speakZhAlways),
+      visual: template.visual || null,
       correctId,
       options,
     };
@@ -4570,22 +4730,219 @@
     }
 
     setFeeling(state.round.feeling);
+    renderQuestionVisual(state.round.visual);
     el.promptText.textContent = prompt;
     renderChoices();
-    speak(prompt, { isPrompt: true, en: localized.promptEn, zh: localized.promptZh });
+    speak(prompt, {
+      isPrompt: true,
+      en: localized.promptEn,
+      zh: localized.promptZh,
+      forceZh: state.round.speakZhAlways,
+    });
+  }
+
+  function makeShapeSvg(shape, color) {
+    const c = color || "#ff8c42";
+    const stroke = "#3d2c29";
+    let inner = "";
+    if (shape === "circle") {
+      inner = `<circle cx="50" cy="50" r="38" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    } else if (shape === "square") {
+      inner = `<rect x="14" y="14" width="72" height="72" rx="10" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    } else if (shape === "rectangle") {
+      inner = `<rect x="8" y="24" width="84" height="52" rx="10" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    } else if (shape === "triangle") {
+      inner = `<polygon points="50,12 88,84 12,84" stroke-linejoin="round" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    } else if (shape === "star") {
+      inner = `<polygon points="50,10 62,36 90,39 69,58 75,86 50,72 25,86 31,58 10,39 38,36" stroke-linejoin="round" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    } else if (shape === "heart") {
+      inner = `<path d="M50,84 C20,64 12,46 12,32 C12,18 23,10 35,10 C43,10 48,15 50,20 C52,15 57,10 65,10 C77,10 88,18 88,32 C88,46 80,64 50,84 Z" fill="${c}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"/>`;
+    } else if (shape === "oval") {
+      inner = `<ellipse cx="50" cy="50" rx="40" ry="28" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    } else if (shape === "diamond") {
+      inner = `<polygon points="50,10 86,50 50,90 14,50" stroke-linejoin="round" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+    }
+    const wrap = document.createElement("span");
+    wrap.className = "shape-svg-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = `<svg viewBox="0 0 100 100" class="shape-svg" focusable="false">${inner}</svg>`;
+    return wrap;
+  }
+
+  function makeClockSvg(hour) {
+    const h = ((Number(hour) || 12) % 12) || 12;
+    const angle = (h * 30 - 90) * (Math.PI / 180);
+    const hx = 60 + Math.cos(angle) * 26;
+    const hy = 60 + Math.sin(angle) * 26;
+    let nums = "";
+    for (let i = 1; i <= 12; i++) {
+      const a = (i * 30 - 90) * (Math.PI / 180);
+      const nx = 60 + Math.cos(a) * 43;
+      const ny = 60 + Math.sin(a) * 43 + 4;
+      nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#3d2c29">${i}</text>`;
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "qv-clock";
+    wrap.innerHTML = `<svg viewBox="0 0 120 120" class="qv-clock-svg" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="#fffdf8" stroke="#ff9f43" stroke-width="6"/>
+      ${nums}
+      <line x1="60" y1="60" x2="60" y2="24" stroke="#4c8de8" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="60" y1="60" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e85d4c" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="5" fill="#3d2c29"/>
+    </svg>`;
+    return wrap;
+  }
+
+  function makeMiniItemEl(spec, clsName) {
+    const item = spec && spec.itemId ? itemById(spec.itemId) : (typeof spec === "string" ? itemById(spec) : null);
+    if (item && item.shape) {
+      const s = makeShapeSvg(item.shape, item.color);
+      if (clsName) s.classList.add(clsName);
+      return s;
+    }
+    if (item && String(item.id).indexOf("color-") === 0) {
+      const d = document.createElement("span");
+      d.className = `qv-color-dot ${clsName || ""}`;
+      d.dataset.id = item.id;
+      return d;
+    }
+    if (item && item.icon) {
+      const img = document.createElement("img");
+      img.className = clsName || "qv-icon";
+      img.alt = "";
+      img.draggable = false;
+      img.src = item.icon;
+      img.onerror = () => {
+        img.replaceWith(Object.assign(document.createElement("span"), {
+          className: "qv-emoji",
+          textContent: (spec && spec.emoji) || item.emoji || "⭐",
+        }));
+      };
+      return img;
+    }
+    const em = document.createElement("span");
+    em.className = "qv-emoji";
+    em.textContent = (spec && spec.emoji) || (item && item.emoji) || "⭐";
+    return em;
+  }
+
+  function renderQuestionVisual(visual) {
+    if (!el.questionVisual) return;
+    el.questionVisual.innerHTML = "";
+    if (!visual) {
+      el.questionVisual.hidden = true;
+      if (el.play) el.play.classList.remove("has-visual");
+      return;
+    }
+    el.questionVisual.hidden = false;
+    if (el.play) el.play.classList.add("has-visual");
+
+    if (visual.type === "count") {
+      const grid = document.createElement("div");
+      grid.className = `qv-count-grid ${visual.count > 10 ? "qv-count-many" : ""}`;
+      for (let i = 0; i < visual.count; i++) {
+        const cell = document.createElement("span");
+        cell.className = "qv-item";
+        cell.appendChild(makeMiniItemEl(visual, "qv-icon"));
+        grid.appendChild(cell);
+      }
+      el.questionVisual.appendChild(grid);
+    } else if (visual.type === "add") {
+      const row = document.createElement("div");
+      row.className = "qv-math-row";
+      const gA = document.createElement("div");
+      gA.className = "qv-math-group";
+      for (let i = 0; i < visual.a; i++) gA.appendChild(makeMiniItemEl(visual, "qv-icon-sm"));
+      const plus = document.createElement("span");
+      plus.className = "qv-op";
+      plus.textContent = "+";
+      const gB = document.createElement("div");
+      gB.className = "qv-math-group";
+      for (let i = 0; i < visual.b; i++) gB.appendChild(makeMiniItemEl(visual, "qv-icon-sm"));
+      const eq = document.createElement("span");
+      eq.className = "qv-op";
+      eq.textContent = "= ?";
+      row.append(gA, plus, gB, eq);
+      el.questionVisual.appendChild(row);
+    } else if (visual.type === "sub") {
+      const wrap = document.createElement("div");
+      wrap.className = "qv-sub-wrap";
+      const grid = document.createElement("div");
+      grid.className = "qv-count-grid";
+      const remain = Math.max(0, visual.total - visual.take);
+      for (let i = 0; i < visual.total; i++) {
+        const cell = document.createElement("span");
+        cell.className = `qv-item ${i >= remain ? "qv-taken" : ""}`;
+        cell.appendChild(makeMiniItemEl(visual, "qv-icon"));
+        grid.appendChild(cell);
+      }
+      const eq = document.createElement("span");
+      eq.className = "qv-sub-pill";
+      eq.textContent = `${visual.total} − ${visual.take} = ?`;
+      wrap.append(grid, eq);
+      el.questionVisual.appendChild(wrap);
+    } else if (visual.type === "pattern") {
+      const row = document.createElement("div");
+      row.className = "qv-pattern-row";
+      (visual.seq || []).forEach((id) => {
+        const tile = document.createElement("span");
+        tile.className = "qv-pattern-tile";
+        tile.appendChild(makeMiniItemEl(id, "qv-icon-sm"));
+        row.appendChild(tile);
+      });
+      const q = document.createElement("span");
+      q.className = "qv-pattern-tile qv-pattern-q";
+      q.textContent = "?";
+      row.appendChild(q);
+      el.questionVisual.appendChild(row);
+    } else if (visual.type === "clock") {
+      el.questionVisual.appendChild(makeClockSvg(visual.hour));
+    } else if (visual.type === "picture") {
+      const box = document.createElement("div");
+      box.className = "qv-picture-card";
+      box.appendChild(makeMiniItemEl(visual, "qv-icon-lg"));
+      el.questionVisual.appendChild(box);
+    } else if (visual.type === "big-letter") {
+      const box = document.createElement("div");
+      box.className = "qv-big-letter";
+      box.textContent = visual.text || "";
+      el.questionVisual.appendChild(box);
+    }
   }
 
   function makeNumberDots(count) {
-    const wrap = document.createElement("span");
-    wrap.className = "num-dots";
-    wrap.setAttribute("aria-hidden", "true");
-    const n = Math.max(1, Math.min(10, Number(count) || 1));
-    for (let i = 0; i < n; i++) {
+    const n = Math.max(1, Math.min(20, Number(count) || 1));
+    if (n <= 10) {
+      const wrap = document.createElement("span");
+      wrap.className = "num-dots";
+      wrap.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement("i");
+        d.className = "num-dot";
+        wrap.appendChild(d);
+      }
+      return wrap;
+    }
+    // 11-20 Ten-Frame: one full 10-dot group + extra 1-10 dots in teal
+    const frames = document.createElement("span");
+    frames.className = "num-tenframes";
+    frames.setAttribute("aria-hidden", "true");
+    const f1 = document.createElement("span");
+    f1.className = "num-dots num-dots-ten";
+    for (let i = 0; i < 10; i++) {
       const d = document.createElement("i");
       d.className = "num-dot";
-      wrap.appendChild(d);
+      f1.appendChild(d);
     }
-    return wrap;
+    const f2 = document.createElement("span");
+    f2.className = "num-dots num-dots-ten";
+    for (let i = 0; i < n - 10; i++) {
+      const d = document.createElement("i");
+      d.className = "num-dot num-dot-extra";
+      f2.appendChild(d);
+    }
+    frames.append(f1, f2);
+    return frames;
   }
 
   function renderChoices() {
@@ -4603,8 +4960,33 @@
 
       const isColor = String(opt.id).indexOf("color-") === 0;
       const isNum = String(opt.id).indexOf("num-") === 0;
+      let isTextCard = false;
 
-      if (isColor) {
+      if (opt.cardType === "zh-char") {
+        isTextCard = true;
+        btn.classList.add("char-choice");
+        const ch = document.createElement("span");
+        ch.className = "zh-char-big";
+        ch.textContent = zhScript() === "simp" ? (opt.charSimp || opt.label) : (opt.charTrad || opt.label);
+        btn.appendChild(ch);
+      } else if (opt.cardType === "letter") {
+        isTextCard = true;
+        btn.classList.add("letter-choice");
+        const lt = document.createElement("span");
+        lt.className = "abc-letter-big";
+        lt.textContent = opt.label;
+        btn.appendChild(lt);
+      } else if (opt.cardType === "en-word") {
+        isTextCard = true;
+        btn.classList.add("word-choice");
+        const wd = document.createElement("span");
+        wd.className = "en-word-big";
+        wd.textContent = opt.label;
+        btn.appendChild(wd);
+      } else if (opt.shape) {
+        btn.classList.add("shape-choice");
+        btn.appendChild(makeShapeSvg(opt.shape, opt.color));
+      } else if (isColor) {
         btn.classList.add("color-swatch");
         const dot = document.createElement("span");
         dot.className = "color-dot";
@@ -4646,7 +5028,7 @@
         em.textContent = opt.emoji || "⭐";
         btn.appendChild(em);
       }
-      if (showLabels) {
+      if (showLabels && !isTextCard) {
         const label = document.createElement("span");
         label.className = "choice-label";
         label.textContent = dispLabel;
@@ -5243,7 +5625,24 @@
       ids: [
         "num-1", "num-2", "num-3", "num-4", "num-5",
         "num-6", "num-7", "num-8", "num-9", "num-10",
+        "num-11", "num-12", "num-13", "num-14", "num-15",
+        "num-16", "num-17", "num-18", "num-19", "num-20",
       ],
+    },
+    shapes: {
+      type: "items",
+      ids: [
+        "shape-circle", "shape-square", "shape-triangle", "shape-rectangle",
+        "shape-star", "shape-heart", "shape-oval", "shape-diamond",
+      ],
+    },
+    chinese: {
+      type: "zh-chars",
+      ids: (HB4.ZH_CHARS || []).map((c) => c.id),
+    },
+    phonics: {
+      type: "phonics",
+      ids: (HB4.PHONICS_LETTERS || []).map((l) => l.upper),
     },
   };
 
@@ -5275,12 +5674,65 @@
 
       let enWord = id;
       let zhWord = id;
+      let forceZhSpeak = false;
+
+      if (group.type === "zh-chars") {
+        const entry = (HB4.ZH_CHARS || []).find((c) => c.id === id);
+        if (!entry) return;
+        const ch = zhScript() === "simp" ? entry.simp : entry.trad;
+        enWord = entry.en;
+        zhWord = ch;
+        forceZhSpeak = true;
+        btn.classList.add("talk-card-char");
+        const big = document.createElement("span");
+        big.className = "talk-char-big";
+        big.textContent = ch;
+        const em = document.createElement("span");
+        em.className = "talk-char-hint";
+        em.textContent = `${entry.emoji} ${entry.en}`;
+        btn.append(big, em);
+        btn.addEventListener("click", () => {
+          ensureAudio();
+          sfxPick();
+          btn.classList.remove("talk-pop");
+          void btn.offsetWidth;
+          btn.classList.add("talk-pop");
+          setTimeout(() => btn.classList.remove("talk-pop"), 420);
+          speak(ch, { zh: ch, forceZh: true });
+        });
+        el.talkGrid.appendChild(btn);
+        return;
+      }
+
+      if (group.type === "phonics") {
+        const entry = (HB4.PHONICS_LETTERS || []).find((l) => l.upper === id);
+        if (!entry) return;
+        btn.classList.add("talk-card-phonics");
+        const big = document.createElement("span");
+        big.className = "talk-letter-big";
+        big.textContent = `${entry.upper}${entry.lower}`;
+        const sub = document.createElement("span");
+        sub.className = "talk-char-hint";
+        sub.textContent = `${entry.emoji} ${entry.word}`;
+        btn.append(big, sub);
+        btn.addEventListener("click", () => {
+          ensureAudio();
+          sfxPick();
+          btn.classList.remove("talk-pop");
+          void btn.offsetWidth;
+          btn.classList.add("talk-pop");
+          setTimeout(() => btn.classList.remove("talk-pop"), 420);
+          speak(`${entry.upper}. ${entry.word}`, { langOverride: "en" });
+        });
+        el.talkGrid.appendChild(btn);
+        return;
+      }
 
       if (group.type === "animals") {
         const a = ANIMALS[id];
         if (!a) return;
         enWord = a.name;
-        zhWord = ANIMAL_ZH[id] || a.name;
+        zhWord = fmtZh(ANIMAL_ZH[id] || a.name);
         const img = document.createElement("img");
         img.className = "talk-icon talk-animal-icon";
         img.src = a.src;
@@ -5294,9 +5746,12 @@
         const item = itemById(id);
         if (!item) return;
         enWord = item.label;
-        zhWord = ITEM_ZH[id] || item.label;
+        zhWord = fmtZh(ITEM_ZH[id] || item.label);
 
-        if (String(id).indexOf("color-") === 0) {
+        if (item.shape) {
+          btn.classList.add("shape-choice");
+          btn.appendChild(makeShapeSvg(item.shape, item.color));
+        } else if (String(id).indexOf("color-") === 0) {
           btn.classList.add("color-swatch");
           const dot = document.createElement("span");
           dot.className = "color-dot";
@@ -5353,10 +5808,221 @@
         void btn.offsetWidth;
         btn.classList.add("talk-pop");
         setTimeout(() => btn.classList.remove("talk-pop"), 420);
-        speak("", { en: enWord, zh: zhWord });
+        speak("", { en: enWord, zh: zhWord, forceZh: forceZhSpeak });
       });
       el.talkGrid.appendChild(btn);
     });
+  }
+
+  // —— Word Builder Mini-Game (Chinese Compound Words & English Spelling) ——
+  function openBuilder() {
+    ensureAudio();
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    state.mode = "builder";
+    showScreen("builder");
+    startBuilderSession(state.builder.mode || "zh");
+    sfxClick();
+  }
+
+  function startBuilderSession(bMode) {
+    const mode = bMode === "en" ? "en" : "zh";
+    state.builder.mode = mode;
+    const source = mode === "en" ? (HB4.WORD_BUILDER_EN || []) : (HB4.WORD_BUILDER_ZH || []);
+    state.builder.deck = shuffle(source);
+    state.builder.index = 0;
+    state.builder.goal = 5;
+    state.builder.locked = false;
+
+    if (el.builderModeBar) {
+      el.builderModeBar.querySelectorAll("[data-bmode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.bmode === mode);
+      });
+    }
+    if (el.builderSub) {
+      el.builderSub.textContent =
+        mode === "zh"
+          ? fmtZh("按順序點兩個字，拼出詞語！")
+          : "Tap letters in order to spell the word!";
+    }
+    if (el.builderHint) {
+      el.builderHint.textContent =
+        mode === "zh"
+          ? fmtZh("拼完 5 個詞語就能解鎖貼紙或歌曲！")
+          : "Spell 5 words to unlock a sticker or song!";
+    }
+    loadBuilderPuzzle();
+  }
+
+  function builderTargetChars(entry, mode) {
+    if (!entry) return [];
+    if (mode === "en") return String(entry.word || "").split("");
+    return (zhScript() === "simp" ? entry.simp : entry.trad) || [];
+  }
+
+  function sayBuilderCurrent() {
+    const entry = state.builder.current;
+    if (!entry) return;
+    const mode = state.builder.mode;
+    if (mode === "zh") {
+      const word = builderTargetChars(entry, "zh").join("");
+      speak(word, { zh: word, forceZh: true });
+    } else {
+      speak(entry.word, { langOverride: "en" });
+    }
+  }
+
+  function loadBuilderPuzzle() {
+    const b = state.builder;
+    if (!b.deck.length) return;
+    const entry = b.deck[b.index % b.deck.length];
+    b.current = entry;
+    b.picked = [];
+    b.locked = false;
+
+    const target = builderTargetChars(entry, b.mode);
+    const distractors = [];
+    if (b.mode === "zh") {
+      const pool = (HB4.ZH_CHARS || []).map((c) => (zhScript() === "simp" ? c.simp : c.trad));
+      const shuffled = shuffle(pool);
+      for (let i = 0; i < shuffled.length && distractors.length < 4; i++) {
+        if (!target.includes(shuffled[i]) && !distractors.includes(shuffled[i])) {
+          distractors.push(shuffled[i]);
+        }
+      }
+    } else {
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const shuffled = shuffle(alphabet);
+      const wantExtra = target.length <= 3 ? 3 : 2;
+      for (let i = 0; i < shuffled.length && distractors.length < wantExtra; i++) {
+        if (!target.includes(shuffled[i]) && !distractors.includes(shuffled[i])) {
+          distractors.push(shuffled[i]);
+        }
+      }
+    }
+    b.tiles = shuffle(
+      target.concat(distractors).map((ch, idx) => ({ id: idx, ch, used: false }))
+    );
+
+    renderBuilder();
+    setTimeout(() => sayBuilderCurrent(), 220);
+  }
+
+  function renderBuilder() {
+    const b = state.builder;
+    const entry = b.current;
+    if (!entry) return;
+    const target = builderTargetChars(entry, b.mode);
+
+    if (el.builderProgressChip) {
+      el.builderProgressChip.textContent = `${b.index}/${b.goal}`;
+    }
+    if (el.builderPicture) {
+      el.builderPicture.innerHTML = "";
+      el.builderPicture.appendChild(makeMiniItemEl(entry, "builder-pic-icon"));
+    }
+    if (el.builderClue) {
+      if (b.mode === "zh") {
+        el.builderClue.textContent = entry.en || "";
+      } else {
+        el.builderClue.textContent = fmtZh(entry.zh || "");
+      }
+    }
+    if (el.builderSlots) {
+      el.builderSlots.innerHTML = "";
+      target.forEach((_, i) => {
+        const slot = document.createElement("span");
+        const val = b.picked[i];
+        slot.className = `builder-slot ${val ? "filled" : ""} ${i === b.picked.length ? "next" : ""}`;
+        slot.textContent = val || "";
+        el.builderSlots.appendChild(slot);
+      });
+    }
+    if (el.builderTiles) {
+      el.builderTiles.innerHTML = "";
+      b.tiles.forEach((tile) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `builder-tile ${b.mode === "zh" ? "builder-tile-zh" : "builder-tile-en"}`;
+        btn.textContent = tile.ch;
+        btn.disabled = tile.used || b.locked;
+        if (tile.used) btn.classList.add("used");
+        btn.addEventListener("click", () => onBuilderTileTap(tile, btn));
+        el.builderTiles.appendChild(btn);
+      });
+    }
+  }
+
+  function onBuilderTileTap(tile, btn) {
+    const b = state.builder;
+    if (b.locked || tile.used || !b.current) return;
+    const target = builderTargetChars(b.current, b.mode);
+    const expected = target[b.picked.length];
+
+    if (tile.ch === expected) {
+      tile.used = true;
+      b.picked.push(tile.ch);
+      sfxPick();
+      if (b.mode === "zh") {
+        speak(tile.ch, { zh: tile.ch, forceZh: true });
+      } else {
+        speak(tile.ch, { langOverride: "en" });
+      }
+      renderBuilder();
+
+      if (b.picked.length >= target.length) {
+        b.locked = true;
+        if (el.builderCard) el.builderCard.classList.add("builder-win-flash");
+        sfxSuccess();
+        sfxStar();
+        const fullWord = target.join("");
+        const enDone = b.mode === "zh" ? `${b.current.en || ""}!` : `${fullWord}! Great spelling!`;
+        const zhDone = b.mode === "zh" ? fmtZh(`對了！${fullWord}！`) : fmtZh(`拼對了！`);
+        setTimeout(() => {
+          if (el.builderCard) el.builderCard.classList.remove("builder-win-flash");
+          b.index += 1;
+          if (b.index >= b.goal) {
+            winBuilderSession();
+          } else {
+            loadBuilderPuzzle();
+          }
+        }, 1250);
+        if (b.mode === "zh") {
+          speak(zhDone, { zh: zhDone, forceZh: true });
+        } else {
+          speak(enDone, { langOverride: "en" });
+        }
+      }
+    } else {
+      sfxWrong();
+      btn.classList.add("wrong-flash");
+      setTimeout(() => btn.classList.remove("wrong-flash"), 380);
+    }
+  }
+
+  function winBuilderSession() {
+    showScreen("celebrate");
+    makeConfetti();
+    sfxCelebrate();
+    bumpStreak();
+    if (el.scoreSummary) el.scoreSummary.hidden = true;
+    if (el.celebrateTitle) {
+      el.celebrateTitle.textContent =
+        state.builder.mode === "zh" ? fmtZh("組詞大成功！") : "Super Speller!";
+    }
+    const reward = unlockAnyReward();
+    showUnlockOnCelebrate(reward);
+    const doneCount = state.builder.goal;
+    if (reward && reward.type === "sticker") {
+      el.celebrateMsg.textContent = `Built ${doneCount} words · New sticker: ${reward.item.name}!`;
+    } else if (reward && reward.type === "music") {
+      el.celebrateMsg.textContent = `Built ${doneCount} words · New song: ${reward.item.label}!`;
+      playSelectedTrack(reward.item);
+    } else {
+      el.celebrateMsg.textContent = `Amazing! You built all ${doneCount} words!`;
+    }
+    setTimeout(() => {
+      speakPraise("Yay! You built all the words!", fmtZh("太棒了！全部詞語都拼對啦！"));
+    }, 350);
   }
 
   // —— Custom Parent Voice Clips (IndexedDB + MediaRecorder) ——
@@ -5687,7 +6353,26 @@ sfxClick();
   if (el.btnModePractice) el.btnModePractice.addEventListener("click", () => selectMode("practice"));
   if (el.btnModeFind) el.btnModeFind.addEventListener("click", () => selectMode("find"));
   if (el.btnModeMemory) el.btnModeMemory.addEventListener("click", openMemory);
+  if (el.btnModeBuilder) el.btnModeBuilder.addEventListener("click", openBuilder);
   if (el.btnModeTalk) el.btnModeTalk.addEventListener("click", openTalk);
+  if (el.btnBuilderBack) el.btnBuilderBack.addEventListener("click", goHome);
+  if (el.btnBuilderRestart) {
+    el.btnBuilderRestart.addEventListener("click", () => {
+      sfxClick();
+      startBuilderSession(state.builder.mode || "zh");
+    });
+  }
+  if (el.btnBuilderSay) {
+    el.btnBuilderSay.addEventListener("click", () => sayBuilderCurrent());
+  }
+  if (el.builderModeBar) {
+    el.builderModeBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-bmode]");
+      if (!btn) return;
+      sfxClick();
+      startBuilderSession(btn.dataset.bmode);
+    });
+  }
   if (el.titleBuddy) el.titleBuddy.addEventListener("click", () => greetBuddy(true));
   if (el.buddy) {
     el.buddy.addEventListener("click", () => greetBuddy(false));
@@ -5793,6 +6478,30 @@ sfxClick();
       saveSettings();
       applySettingsToUI();
       sfxClick();
+    });
+  }
+  if (el.optZhScript) {
+    el.optZhScript.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-script]");
+      if (!btn) return;
+      state.settings.zhScript = btn.dataset.script === "simp" ? "simp" : "trad";
+      saveSettings();
+      applySettingsToUI();
+      sfxClick();
+    });
+  }
+  if (el.optZhDialect) {
+    el.optZhDialect.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dialect]");
+      if (!btn) return;
+      state.settings.zhDialect = btn.dataset.dialect === "cantonese" ? "cantonese" : "mandarin";
+      saveSettings();
+      applySettingsToUI();
+      sfxClick();
+      speak(fmtZh("你好！我們一起玩吧！"), {
+        zh: fmtZh("你好！我們一起玩吧！"),
+        forceZh: true,
+      });
     });
   }
   if (el.optSpeakStyle) {
@@ -5914,6 +6623,8 @@ sfxClick();
     if (el.stickerUnlockBanner) el.stickerUnlockBanner.hidden = true;
     if (state.mode === "memory") {
       openMemory();
+    } else if (state.mode === "builder") {
+      openBuilder();
     } else if (isPlayMode()) {
       beginPlay();
     } else {
@@ -5923,7 +6634,7 @@ sfxClick();
     }
   });
   el.btnSwitch.addEventListener("click", () => {
-    if (state.mode === "memory") state.mode = "play";
+    if (state.mode === "memory" || state.mode === "builder") state.mode = "play";
     openPick();
   });
   el.btnBye.addEventListener("click", goHome);
@@ -6034,6 +6745,7 @@ sfxClick();
         isPrompt: true,
         en: state.round.promptEn,
         zh: state.round.promptZh,
+        forceZh: state.round.speakZhAlways,
       });
     }
   });

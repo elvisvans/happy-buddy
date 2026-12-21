@@ -54,16 +54,21 @@
               <span class="mode-desc" id="find-mode-desc">10 questions · find in room</span>
             </button>
           </div>
-          <div class="mini-mode-row" role="group" aria-label="Extra modes">
+          <div class="mini-mode-row mini-mode-row-3" role="group" aria-label="Extra modes">
             <button class="mode-card mode-card-mini mode-card-memory" type="button" id="btn-mode-memory">
               <span class="mode-emoji" aria-hidden="true">🃏</span>
               <span class="mode-name">Memory</span>
-              <span class="mode-desc">Match picture pairs</span>
+              <span class="mode-desc">Match pairs</span>
+            </button>
+            <button class="mode-card mode-card-mini mode-card-builder" type="button" id="btn-mode-builder">
+              <span class="mode-emoji" aria-hidden="true">🧩</span>
+              <span class="mode-name">Word Builder</span>
+              <span class="mode-desc">組詞 · Spell</span>
             </button>
             <button class="mode-card mode-card-mini mode-card-talk" type="button" id="btn-mode-talk">
               <span class="mode-emoji" aria-hidden="true">🗣️</span>
               <span class="mode-name">Tap &amp; Talk</span>
-              <span class="mode-desc">Picture dictionary</span>
+              <span class="mode-desc">Dictionary</span>
             </button>
           </div>
           <div class="collect-row">
@@ -149,6 +154,34 @@
               <span class="category-emoji" aria-hidden="true">✨</span>
               <span class="category-name">All</span>
             </button>
+            <button class="category-card category-card-new" type="button" data-category="numbers" aria-label="Math 1 to 20">
+              <span class="category-emoji" aria-hidden="true">🔢</span>
+              <span class="category-name">Math 1-20</span>
+            </button>
+            <button class="category-card category-card-new" type="button" data-category="shapes" aria-label="Shapes and Patterns">
+              <span class="category-emoji" aria-hidden="true">🔷</span>
+              <span class="category-name">Shapes</span>
+            </button>
+            <button class="category-card category-card-new" type="button" data-category="chinese" aria-label="Chinese Words">
+              <span class="category-emoji category-char" aria-hidden="true">字</span>
+              <span class="category-name">中文認字</span>
+            </button>
+            <button class="category-card category-card-new" type="button" data-category="phonics" aria-label="ABC Phonics">
+              <span class="category-emoji" aria-hidden="true">🔤</span>
+              <span class="category-name">ABC Phonics</span>
+            </button>
+            <button class="category-card category-card-new" type="button" data-category="words" aria-label="English Words">
+              <span class="category-emoji" aria-hidden="true">📖</span>
+              <span class="category-name">Read Words</span>
+            </button>
+            <button class="category-card category-card-new" type="button" data-category="logic" aria-label="Logic and Opposites">
+              <span class="category-emoji" aria-hidden="true">🧠</span>
+              <span class="category-name">Logic</span>
+            </button>
+            <button class="category-card category-card-new" type="button" data-category="world" aria-label="Body and Weather">
+              <span class="category-emoji" aria-hidden="true">🌦️</span>
+              <span class="category-name">Body &amp; Sky</span>
+            </button>
             <button class="category-card" type="button" data-category="food" aria-label="Food">
               <span class="category-emoji" aria-hidden="true">🍎</span>
               <span class="category-name">Food</span>
@@ -167,7 +200,7 @@
             </button>
             <button class="category-card" type="button" data-category="treats" aria-label="Animal treats">
               <span class="category-emoji" aria-hidden="true">🦴</span>
-              <span class="category-name">Animal treats</span>
+              <span class="category-name">Treats</span>
             </button>
             <button class="category-card" type="button" data-category="clothes" aria-label="Clothes">
               <span class="category-emoji" aria-hidden="true">👕</span>
@@ -176,10 +209,6 @@
             <button class="category-card" type="button" data-category="colors" aria-label="Colors">
               <span class="category-emoji" aria-hidden="true">🎨</span>
               <span class="category-name">Colors</span>
-            </button>
-            <button class="category-card" type="button" data-category="numbers" aria-label="Numbers">
-              <span class="category-emoji" aria-hidden="true">🔢</span>
-              <span class="category-name">Numbers</span>
             </button>
           </div>
         </div>
@@ -216,6 +245,14 @@
             <button class="category-card scene-card-picnic" type="button" data-scene="picnic" aria-label="Picnic">
               <span class="category-emoji" aria-hidden="true">🍓</span>
               <span class="category-name">Picnic</span>
+            </button>
+            <button class="category-card scene-card-weather" type="button" data-scene="weather" aria-label="Weather">
+              <span class="category-emoji" aria-hidden="true">🌈</span>
+              <span class="category-name">Weather</span>
+            </button>
+            <button class="category-card scene-card-classroom" type="button" data-scene="classroom" aria-label="Classroom">
+              <span class="category-emoji" aria-hidden="true">🏫</span>
+              <span class="category-name">Classroom</span>
             </button>
           </div>
         </div>
@@ -313,6 +350,8 @@
             </div>
             <p class="feeling-chip" id="feeling-chip">happy</p>
           </div>
+
+          <div class="question-visual" id="question-visual" hidden></div>
 
           <div class="prompt-bar">
             <button class="btn btn-sound" type="button" id="btn-say" aria-label="Say again">
@@ -438,6 +477,18 @@
             </div>
           </div>
           <div class="settings-block">
+            <h3 class="settings-label">Chinese script &amp; voice</h3>
+            <p class="settings-note">Choose Traditional or Simplified Chinese and Mandarin or Cantonese</p>
+            <div class="settings-options" id="opt-zh-script" role="group" aria-label="Chinese script">
+              <button class="settings-chip active" type="button" data-script="trad">繁體中文 ★</button>
+              <button class="settings-chip" type="button" data-script="simp">简体中文</button>
+            </div>
+            <div class="settings-options" id="opt-zh-dialect" role="group" aria-label="Chinese dialect" style="margin-top: 8px;">
+              <button class="settings-chip active" type="button" data-dialect="mandarin">普通話 / 國語</button>
+              <button class="settings-chip" type="button" data-dialect="cantonese">廣東話</button>
+            </div>
+          </div>
+          <div class="settings-block">
             <h3 class="settings-label">Speak style</h3>
             <p class="settings-note">Full sentence, or just the word</p>
             <div class="settings-options" id="opt-speak-style" role="group" aria-label="Speak style">
@@ -550,9 +601,44 @@
             <button class="talk-tab" type="button" data-talk-cat="home">🏠 Home</button>
             <button class="talk-tab" type="button" data-talk-cat="outdoor">🎠 Outdoor</button>
             <button class="talk-tab" type="button" data-talk-cat="colors">🎨 Colors</button>
-            <button class="talk-tab" type="button" data-talk-cat="numbers">🔢 Numbers</button>
+            <button class="talk-tab" type="button" data-talk-cat="numbers">🔢 1-20</button>
+            <button class="talk-tab" type="button" data-talk-cat="shapes">🔷 Shapes</button>
+            <button class="talk-tab" type="button" data-talk-cat="chinese">字 漢字</button>
+            <button class="talk-tab" type="button" data-talk-cat="phonics">🔤 ABC</button>
           </div>
           <div class="talk-grid" id="talk-grid" aria-label="Words"></div>
+        </div>
+      </section>
+
+      <!-- Word Builder (Chinese Compound Words & English Spelling) -->
+      <section class="screen screen-builder" id="screen-builder" aria-label="Word Builder" hidden>
+        <div class="sticker-book-bg" aria-hidden="true"></div>
+        <div class="builder-wrap">
+          <header class="sticker-book-top">
+            <button class="btn btn-icon" type="button" id="btn-builder-back" aria-label="Back">←</button>
+            <div class="sticker-book-heading">
+              <h2 id="builder-title">Word Builder</h2>
+              <p class="sticker-book-sub" id="builder-sub">Tap tiles in order to build the word!</p>
+            </div>
+            <div class="sticker-book-actions">
+              <span class="sticker-progress-chip" id="builder-progress-chip">0/5</span>
+              <button class="btn-reset-stickers" type="button" id="btn-builder-restart" aria-label="Restart" title="Restart">↻</button>
+            </div>
+          </header>
+          <div class="memory-size-bar" id="builder-mode-bar" role="group" aria-label="Builder mode">
+            <button class="settings-chip active" type="button" data-bmode="zh">中文組詞</button>
+            <button class="settings-chip" type="button" data-bmode="en">English Spell</button>
+          </div>
+          <div class="builder-card" id="builder-card">
+            <button class="btn btn-sound builder-say" type="button" id="btn-builder-say" aria-label="Say word">
+              <span aria-hidden="true">🔊</span>
+            </button>
+            <div class="builder-picture" id="builder-picture"></div>
+            <p class="builder-clue" id="builder-clue"></p>
+            <div class="builder-slots" id="builder-slots" aria-label="Word slots"></div>
+          </div>
+          <div class="builder-tiles" id="builder-tiles" role="group" aria-label="Letter or character tiles"></div>
+          <p class="sticker-hint" id="builder-hint">Build 5 words to unlock a sticker or song!</p>
         </div>
       </section>
 
@@ -596,6 +682,7 @@
       </div>
     </div>
 
+    <script src="content-4yo.js"></script>
     <script src="game.js"></script>
     <script>
       if ("serviceWorker" in navigator) {
