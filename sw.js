@@ -1,5 +1,5 @@
 /* Happy Buddy service worker — offline cache for iPad / PWA */
-const CACHE = "happy-buddy-v15";
+const CACHE = "happy-buddy-v16";
 const CORE = [
   "./",
   "./index.html",
@@ -26,6 +26,7 @@ const CORE = [
   "./assets/rooms/find-picnic.svg",
   "./assets/rooms/find-weather.svg",
   "./assets/rooms/find-classroom.svg",
+  "./assets/rooms/find-zoo.svg",
   "./assets/music/01.%20Bgm%2050on.mp3",
   "./assets/music/03.%20Ad%2006%20An%20Inst.mp3",
   "./assets/music/03.%20Bgm%20Block.mp3",
@@ -81,9 +82,15 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => cached);
 
-      // Prefer network for HTML; cache-first for assets
-      if (req.mode === "navigate" || req.destination === "document") {
-        return network.then((res) => res || cached || caches.match("./index.html"));
+      // Prefer network for HTML, JS, and CSS so updates apply immediately; cache-first for media/images
+      const isCode =
+        req.mode === "navigate" ||
+        req.destination === "document" ||
+        req.destination === "script" ||
+        req.destination === "style" ||
+        /\.(html|js|css)$/i.test(url.pathname);
+      if (isCode) {
+        return network.then((res) => res || cached || (req.mode === "navigate" ? caches.match("./index.html") : undefined));
       }
       return cached || network;
     })

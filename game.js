@@ -13,7 +13,7 @@
     all: { id: "all", label: "All" },
     numbers: { id: "numbers", label: "Math 1-20" },
     shapes: { id: "shapes", label: "Shapes" },
-    chinese: { id: "chinese", label: "中文認字" },
+    animals: { id: "animals", label: "Animals" },
     phonics: { id: "phonics", label: "ABC Phonics" },
     words: { id: "words", label: "Read Words" },
     logic: { id: "logic", label: "Logic" },
@@ -154,6 +154,22 @@
         { id: "chair", row: 2 },
         { id: "glasses", row: 2 },
         { id: "apple", row: 2 },
+      ],
+    },
+    zoo: {
+      id: "zoo",
+      label: "Zoo",
+      labelZh: "動物園",
+      bg: "assets/rooms/find-zoo.svg",
+      props: [
+        { id: "ani-giraffe", row: 1 },
+        { id: "ani-owl", row: 1 },
+        { id: "ani-butterfly", row: 1 },
+        { id: "ani-monkey", row: 1 },
+        { id: "ani-lion", row: 2 },
+        { id: "ani-elephant", row: 2 },
+        { id: "ani-panda", row: 2 },
+        { id: "ani-frog", row: 2 },
       ],
     },
   };
@@ -2504,7 +2520,7 @@
     },
     talkCat: "animals",
     builder: {
-      mode: "zh", // "zh" | "en"
+      mode: "easy", // "easy" (3-letter) | "big" (4-letter)
       deck: [],
       index: 0,
       goal: 5,
@@ -3705,6 +3721,7 @@
       el.play.classList.toggle("scene-picnic", isFindMode() && state.findSceneId === "picnic");
       el.play.classList.toggle("scene-weather", isFindMode() && state.findSceneId === "weather");
       el.play.classList.toggle("scene-classroom", isFindMode() && state.findSceneId === "classroom");
+      el.play.classList.toggle("scene-zoo", isFindMode() && state.findSceneId === "zoo");
     }
     if (el.questionVisual && isFindMode()) {
       el.questionVisual.hidden = true;
@@ -4019,15 +4036,44 @@
     if (fx) {
       fx.className = `motion-fx show fx-${motion}`;
       const item = itemById(correctId);
-      if (item && item.icon && (motion === "act-eat" || motion === "act-drink" || motion === "act-play" || motion === "act-hug")) {
+      const showItemMotion =
+        motion === "act-eat" ||
+        motion === "act-drink" ||
+        motion === "act-play" ||
+        motion === "act-hug";
+
+      if (showItemMotion && item && item.icon) {
         const img = document.createElement("img");
         img.src = item.icon;
         img.alt = "";
         img.className = "fx-item";
+        let triedCdn = false;
         img.onerror = () => {
-          if (item.cdn) img.src = item.cdn;
+          if (!triedCdn && item.cdn) {
+            triedCdn = true;
+            img.src = item.cdn;
+            return;
+          }
+          const em = document.createElement("span");
+          em.className = "fx-emoji";
+          em.textContent = item.emoji || "✨";
+          img.replaceWith(em);
         };
         fx.appendChild(img);
+      } else if (showItemMotion && item && item.shape) {
+        const sh = makeShapeSvg(item.shape, item.color);
+        sh.classList.add("fx-shape");
+        fx.appendChild(sh);
+      } else if (showItemMotion && item && String(item.id).indexOf("color-") === 0) {
+        const dot = document.createElement("span");
+        dot.className = "fx-color-dot";
+        dot.dataset.id = item.id;
+        fx.appendChild(dot);
+      } else if (showItemMotion && item && item.emoji && String(item.id).indexOf("num-") !== 0) {
+        const em = document.createElement("span");
+        em.className = "fx-emoji";
+        em.textContent = item.emoji;
+        fx.appendChild(em);
       } else if (motion === "act-sleep") {
         fx.innerHTML = '<span class="fx-zzz">z z z</span>';
       } else if (motion === "act-wash") {
@@ -4355,11 +4401,18 @@
     const badge = FEELING_BADGE[feeling] || FEELING_BADGE.happy;
     if (el.feelingBadge) {
       if (el.feelingBadge.tagName === "IMG") {
-        el.feelingBadge.src = badge.icon;
-        el.feelingBadge.alt = feeling;
+        el.feelingBadge.hidden = false;
+        let triedCdn = false;
         el.feelingBadge.onerror = () => {
-          el.feelingBadge.src = `https://unpkg.com/openmoji@15.0.0/color/svg/${badge.code}.svg`;
+          if (!triedCdn && badge.code) {
+            triedCdn = true;
+            el.feelingBadge.src = `https://unpkg.com/openmoji@15.0.0/color/svg/${badge.code}.svg`;
+            return;
+          }
+          el.feelingBadge.hidden = true;
         };
+        el.feelingBadge.src = badge.icon;
+        el.feelingBadge.alt = "";
       } else {
         el.feelingBadge.textContent = badge.emoji;
       }
@@ -4895,6 +4948,20 @@
       q.textContent = "?";
       row.appendChild(q);
       el.questionVisual.appendChild(row);
+    } else if (visual.type === "num-seq") {
+      const row = document.createElement("div");
+      row.className = "qv-pattern-row";
+      (visual.seq || []).forEach((numTxt) => {
+        const tile = document.createElement("span");
+        tile.className = "qv-pattern-tile qv-num-tile";
+        tile.textContent = String(numTxt);
+        row.appendChild(tile);
+      });
+      const q = document.createElement("span");
+      q.className = "qv-pattern-tile qv-pattern-q";
+      q.textContent = "?";
+      row.appendChild(q);
+      el.questionVisual.appendChild(row);
     } else if (visual.type === "clock") {
       el.questionVisual.appendChild(makeClockSvg(visual.hour));
     } else if (visual.type === "picture") {
@@ -5381,6 +5448,8 @@
     "apple", "banana", "carrot", "cookie", "fish", "milk", "ball", "hat",
     "shoes", "dress", "car", "tree", "flower", "star", "sun", "moon",
     "cake", "strawberry", "watermelon", "pizza", "bike", "rocket", "umbrella", "gift",
+    "ani-lion", "ani-elephant", "ani-panda", "ani-frog", "ani-duck", "ani-butterfly",
+    "ani-penguin", "ani-whale", "ani-turtle", "ani-bee", "rainbow", "snowman",
   ];
 
   function openMemory() {
@@ -5580,8 +5649,14 @@
   // —— Tap & Talk (Picture Dictionary) ——
   const TALK_GROUPS = {
     animals: {
-      type: "animals",
-      ids: ["bunny", "cat", "dog", "dino", "shark", "bear", "pig"],
+      type: "mixed-animals",
+      ids: [
+        "bunny", "cat", "dog", "dino", "shark", "bear", "pig",
+        "ani-lion", "ani-elephant", "ani-monkey", "ani-giraffe", "ani-frog",
+        "ani-butterfly", "ani-bee", "ani-duck", "ani-owl", "ani-whale",
+        "ani-turtle", "ani-penguin", "ani-panda", "ani-koala", "ani-chicken",
+        "ani-cow", "ani-sheep", "ani-horse", "ani-fox", "ani-octopus",
+      ],
     },
     food: {
       type: "items",
@@ -5636,9 +5711,14 @@
         "shape-star", "shape-heart", "shape-oval", "shape-diamond",
       ],
     },
-    chinese: {
-      type: "zh-chars",
-      ids: (HB4.ZH_CHARS || []).map((c) => c.id),
+    world: {
+      type: "items",
+      ids: [
+        "body-eye", "body-ear", "body-nose", "body-mouth", "body-hand", "body-foot",
+        "body-tooth", "body-tongue", "rainbow", "rain", "snow", "wind", "leaf", "snowman",
+        "pencil", "help-doctor", "help-firefighter", "help-chef", "help-teacher",
+        "help-astronaut", "help-police",
+      ],
     },
     phonics: {
       type: "phonics",
@@ -5676,34 +5756,6 @@
       let zhWord = id;
       let forceZhSpeak = false;
 
-      if (group.type === "zh-chars") {
-        const entry = (HB4.ZH_CHARS || []).find((c) => c.id === id);
-        if (!entry) return;
-        const ch = zhScript() === "simp" ? entry.simp : entry.trad;
-        enWord = entry.en;
-        zhWord = ch;
-        forceZhSpeak = true;
-        btn.classList.add("talk-card-char");
-        const big = document.createElement("span");
-        big.className = "talk-char-big";
-        big.textContent = ch;
-        const em = document.createElement("span");
-        em.className = "talk-char-hint";
-        em.textContent = `${entry.emoji} ${entry.en}`;
-        btn.append(big, em);
-        btn.addEventListener("click", () => {
-          ensureAudio();
-          sfxPick();
-          btn.classList.remove("talk-pop");
-          void btn.offsetWidth;
-          btn.classList.add("talk-pop");
-          setTimeout(() => btn.classList.remove("talk-pop"), 420);
-          speak(ch, { zh: ch, forceZh: true });
-        });
-        el.talkGrid.appendChild(btn);
-        return;
-      }
-
       if (group.type === "phonics") {
         const entry = (HB4.PHONICS_LETTERS || []).find((l) => l.upper === id);
         if (!entry) return;
@@ -5728,9 +5780,8 @@
         return;
       }
 
-      if (group.type === "animals") {
+      if (group.type === "mixed-animals" && ANIMALS[id]) {
         const a = ANIMALS[id];
-        if (!a) return;
         enWord = a.name;
         zhWord = fmtZh(ANIMAL_ZH[id] || a.name);
         const img = document.createElement("img");
@@ -5814,20 +5865,20 @@
     });
   }
 
-  // —— Word Builder Mini-Game (Chinese Compound Words & English Spelling) ——
+  // —— Spell It Mini-Game (3-letter & 4-letter English Word Builder) ——
   function openBuilder() {
     ensureAudio();
     window.speechSynthesis && window.speechSynthesis.cancel();
     state.mode = "builder";
     showScreen("builder");
-    startBuilderSession(state.builder.mode || "zh");
+    startBuilderSession(state.builder.mode || "easy");
     sfxClick();
   }
 
   function startBuilderSession(bMode) {
-    const mode = bMode === "en" ? "en" : "zh";
+    const mode = bMode === "big" ? "big" : "easy";
     state.builder.mode = mode;
-    const source = mode === "en" ? (HB4.WORD_BUILDER_EN || []) : (HB4.WORD_BUILDER_ZH || []);
+    const source = mode === "big" ? (HB4.WORD_BUILDER_BIG || []) : (HB4.WORD_BUILDER_EASY || []);
     state.builder.deck = shuffle(source);
     state.builder.index = 0;
     state.builder.goal = 5;
@@ -5839,36 +5890,23 @@
       });
     }
     if (el.builderSub) {
-      el.builderSub.textContent =
-        mode === "zh"
-          ? fmtZh("按順序點兩個字，拼出詞語！")
-          : "Tap letters in order to spell the word!";
+      el.builderSub.textContent = "Tap letters in order to spell the word!";
     }
     if (el.builderHint) {
-      el.builderHint.textContent =
-        mode === "zh"
-          ? fmtZh("拼完 5 個詞語就能解鎖貼紙或歌曲！")
-          : "Spell 5 words to unlock a sticker or song!";
+      el.builderHint.textContent = "Spell 5 words to unlock a sticker or song!";
     }
     loadBuilderPuzzle();
   }
 
-  function builderTargetChars(entry, mode) {
+  function builderTargetChars(entry) {
     if (!entry) return [];
-    if (mode === "en") return String(entry.word || "").split("");
-    return (zhScript() === "simp" ? entry.simp : entry.trad) || [];
+    return String(entry.word || "").split("");
   }
 
   function sayBuilderCurrent() {
     const entry = state.builder.current;
     if (!entry) return;
-    const mode = state.builder.mode;
-    if (mode === "zh") {
-      const word = builderTargetChars(entry, "zh").join("");
-      speak(word, { zh: word, forceZh: true });
-    } else {
-      speak(entry.word, { langOverride: "en" });
-    }
+    speak(entry.word, { langOverride: "en" });
   }
 
   function loadBuilderPuzzle() {
@@ -5879,24 +5917,14 @@
     b.picked = [];
     b.locked = false;
 
-    const target = builderTargetChars(entry, b.mode);
+    const target = builderTargetChars(entry);
     const distractors = [];
-    if (b.mode === "zh") {
-      const pool = (HB4.ZH_CHARS || []).map((c) => (zhScript() === "simp" ? c.simp : c.trad));
-      const shuffled = shuffle(pool);
-      for (let i = 0; i < shuffled.length && distractors.length < 4; i++) {
-        if (!target.includes(shuffled[i]) && !distractors.includes(shuffled[i])) {
-          distractors.push(shuffled[i]);
-        }
-      }
-    } else {
-      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-      const shuffled = shuffle(alphabet);
-      const wantExtra = target.length <= 3 ? 3 : 2;
-      for (let i = 0; i < shuffled.length && distractors.length < wantExtra; i++) {
-        if (!target.includes(shuffled[i]) && !distractors.includes(shuffled[i])) {
-          distractors.push(shuffled[i]);
-        }
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const shuffled = shuffle(alphabet);
+    const wantExtra = target.length <= 3 ? 3 : 2;
+    for (let i = 0; i < shuffled.length && distractors.length < wantExtra; i++) {
+      if (!target.includes(shuffled[i]) && !distractors.includes(shuffled[i])) {
+        distractors.push(shuffled[i]);
       }
     }
     b.tiles = shuffle(
@@ -5911,7 +5939,7 @@
     const b = state.builder;
     const entry = b.current;
     if (!entry) return;
-    const target = builderTargetChars(entry, b.mode);
+    const target = builderTargetChars(entry);
 
     if (el.builderProgressChip) {
       el.builderProgressChip.textContent = `${b.index}/${b.goal}`;
@@ -5921,11 +5949,7 @@
       el.builderPicture.appendChild(makeMiniItemEl(entry, "builder-pic-icon"));
     }
     if (el.builderClue) {
-      if (b.mode === "zh") {
-        el.builderClue.textContent = entry.en || "";
-      } else {
-        el.builderClue.textContent = fmtZh(entry.zh || "");
-      }
+      el.builderClue.textContent = langMode() === "en" ? "" : fmtZh(entry.zh || "");
     }
     if (el.builderSlots) {
       el.builderSlots.innerHTML = "";
@@ -5942,7 +5966,7 @@
       b.tiles.forEach((tile) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `builder-tile ${b.mode === "zh" ? "builder-tile-zh" : "builder-tile-en"}`;
+        btn.className = "builder-tile builder-tile-en";
         btn.textContent = tile.ch;
         btn.disabled = tile.used || b.locked;
         if (tile.used) btn.classList.add("used");
@@ -5955,18 +5979,14 @@
   function onBuilderTileTap(tile, btn) {
     const b = state.builder;
     if (b.locked || tile.used || !b.current) return;
-    const target = builderTargetChars(b.current, b.mode);
+    const target = builderTargetChars(b.current);
     const expected = target[b.picked.length];
 
     if (tile.ch === expected) {
       tile.used = true;
       b.picked.push(tile.ch);
       sfxPick();
-      if (b.mode === "zh") {
-        speak(tile.ch, { zh: tile.ch, forceZh: true });
-      } else {
-        speak(tile.ch, { langOverride: "en" });
-      }
+      speak(tile.ch, { langOverride: "en" });
       renderBuilder();
 
       if (b.picked.length >= target.length) {
@@ -5975,8 +5995,6 @@
         sfxSuccess();
         sfxStar();
         const fullWord = target.join("");
-        const enDone = b.mode === "zh" ? `${b.current.en || ""}!` : `${fullWord}! Great spelling!`;
-        const zhDone = b.mode === "zh" ? fmtZh(`對了！${fullWord}！`) : fmtZh(`拼對了！`);
         setTimeout(() => {
           if (el.builderCard) el.builderCard.classList.remove("builder-win-flash");
           b.index += 1;
@@ -5986,11 +6004,7 @@
             loadBuilderPuzzle();
           }
         }, 1250);
-        if (b.mode === "zh") {
-          speak(zhDone, { zh: zhDone, forceZh: true });
-        } else {
-          speak(enDone, { langOverride: "en" });
-        }
+        speak(`${fullWord}! Great spelling!`, { langOverride: "en" });
       }
     } else {
       sfxWrong();
@@ -6005,23 +6019,20 @@
     sfxCelebrate();
     bumpStreak();
     if (el.scoreSummary) el.scoreSummary.hidden = true;
-    if (el.celebrateTitle) {
-      el.celebrateTitle.textContent =
-        state.builder.mode === "zh" ? fmtZh("組詞大成功！") : "Super Speller!";
-    }
+    if (el.celebrateTitle) el.celebrateTitle.textContent = "Super Speller!";
     const reward = unlockAnyReward();
     showUnlockOnCelebrate(reward);
     const doneCount = state.builder.goal;
     if (reward && reward.type === "sticker") {
-      el.celebrateMsg.textContent = `Built ${doneCount} words · New sticker: ${reward.item.name}!`;
+      el.celebrateMsg.textContent = `Spelled ${doneCount} words · New sticker: ${reward.item.name}!`;
     } else if (reward && reward.type === "music") {
-      el.celebrateMsg.textContent = `Built ${doneCount} words · New song: ${reward.item.label}!`;
+      el.celebrateMsg.textContent = `Spelled ${doneCount} words · New song: ${reward.item.label}!`;
       playSelectedTrack(reward.item);
     } else {
-      el.celebrateMsg.textContent = `Amazing! You built all ${doneCount} words!`;
+      el.celebrateMsg.textContent = `Amazing! You spelled all ${doneCount} words!`;
     }
     setTimeout(() => {
-      speakPraise("Yay! You built all the words!", fmtZh("太棒了！全部詞語都拼對啦！"));
+      speakPraise("Yay! You spelled all the words!", fmtZh("太棒了！全部單字都拼對啦！"));
     }, 350);
   }
 
@@ -6359,7 +6370,7 @@ sfxClick();
   if (el.btnBuilderRestart) {
     el.btnBuilderRestart.addEventListener("click", () => {
       sfxClick();
-      startBuilderSession(state.builder.mode || "zh");
+      startBuilderSession(state.builder.mode || "easy");
     });
   }
   if (el.btnBuilderSay) {

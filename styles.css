@@ -4458,3 +4458,54 @@ button.music-row.unlocked:active {
     height: 78px;
   }
 }
+
+/* —— Happy Buddy v16: bulletproof motion FX (emoji/shape/color), number sequence tiles & Zoo room —— */
+.motion-fx .fx-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+  animation: fx-float 1s ease forwards;
+  filter: drop-shadow(0 4px 0 rgba(61, 44, 41, 0.12));
+}
+
+.motion-fx .fx-shape .shape-svg {
+  width: 50px;
+  height: 50px;
+  animation: fx-float 1s ease forwards;
+}
+
+.motion-fx .fx-color-dot {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  animation: fx-float 1s ease forwards;
+}
+
+.motion-fx .fx-color-dot[data-id="color-red"] { background: #e85d4c; }
+.motion-fx .fx-color-dot[data-id="color-blue"] { background: #4c8de8; }
+.motion-fx .fx-color-dot[data-id="color-yellow"] { background: #f5d142; }
+.motion-fx .fx-color-dot[data-id="color-green"] { background: #4cbf6a; }
+.motion-fx .fx-color-dot[data-id="color-orange"] { background: #f08a2a; }
+.motion-fx .fx-color-dot[data-id="color-pink"] { background: #f27ab0; }
+.motion-fx .fx-color-dot[data-id="color-purple"] { background: #9b6bdb; }
+.motion-fx .fx-color-dot[data-id="color-brown"] { background: #a36b3e; }
+.motion-fx .fx-color-dot[data-id="color-black"] { background: #333; }
+.motion-fx .fx-color-dot[data-id="color-white"] { background: #f7f7f7; border-color: #ccc; }
+
+.qv-num-tile {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3d2c29;
+  background: #fff6d8;
+}
+
+.scene-card-zoo {
+  background: linear-gradient(180deg, #effce8, #ffeec4);
+  border-color: rgba(132, 198, 108, 0.45);
+}
+
+.screen-play.is-find-mode.scene-zoo .room {
+  background: #d3ecc4;
+}

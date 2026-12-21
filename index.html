@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=16">
   </head>
   <body class="ios-ready">
     <div class="app" id="app">
@@ -62,8 +62,8 @@
             </button>
             <button class="mode-card mode-card-mini mode-card-builder" type="button" id="btn-mode-builder">
               <span class="mode-emoji" aria-hidden="true">🧩</span>
-              <span class="mode-name">Word Builder</span>
-              <span class="mode-desc">組詞 · Spell</span>
+              <span class="mode-name">Spell It</span>
+              <span class="mode-desc">3 &amp; 4 letters</span>
             </button>
             <button class="mode-card mode-card-mini mode-card-talk" type="button" id="btn-mode-talk">
               <span class="mode-emoji" aria-hidden="true">🗣️</span>
@@ -162,9 +162,9 @@
               <span class="category-emoji" aria-hidden="true">🔷</span>
               <span class="category-name">Shapes</span>
             </button>
-            <button class="category-card category-card-new" type="button" data-category="chinese" aria-label="Chinese Words">
-              <span class="category-emoji category-char" aria-hidden="true">字</span>
-              <span class="category-name">中文認字</span>
+            <button class="category-card category-card-new" type="button" data-category="animals" aria-label="Animals">
+              <span class="category-emoji" aria-hidden="true">🦁</span>
+              <span class="category-name">Animals</span>
             </button>
             <button class="category-card category-card-new" type="button" data-category="phonics" aria-label="ABC Phonics">
               <span class="category-emoji" aria-hidden="true">🔤</span>
@@ -253,6 +253,10 @@
             <button class="category-card scene-card-classroom" type="button" data-scene="classroom" aria-label="Classroom">
               <span class="category-emoji" aria-hidden="true">🏫</span>
               <span class="category-name">Classroom</span>
+            </button>
+            <button class="category-card scene-card-zoo" type="button" data-scene="zoo" aria-label="Zoo">
+              <span class="category-emoji" aria-hidden="true">🦁</span>
+              <span class="category-name">Zoo</span>
             </button>
           </div>
         </div>
@@ -603,31 +607,31 @@
             <button class="talk-tab" type="button" data-talk-cat="colors">🎨 Colors</button>
             <button class="talk-tab" type="button" data-talk-cat="numbers">🔢 1-20</button>
             <button class="talk-tab" type="button" data-talk-cat="shapes">🔷 Shapes</button>
-            <button class="talk-tab" type="button" data-talk-cat="chinese">字 漢字</button>
+            <button class="talk-tab" type="button" data-talk-cat="world">🌦️ World</button>
             <button class="talk-tab" type="button" data-talk-cat="phonics">🔤 ABC</button>
           </div>
           <div class="talk-grid" id="talk-grid" aria-label="Words"></div>
         </div>
       </section>
 
-      <!-- Word Builder (Chinese Compound Words & English Spelling) -->
-      <section class="screen screen-builder" id="screen-builder" aria-label="Word Builder" hidden>
+      <!-- Spell It (English Word Builder — Easy 3-letter & Big 4-letter) -->
+      <section class="screen screen-builder" id="screen-builder" aria-label="Spell It" hidden>
         <div class="sticker-book-bg" aria-hidden="true"></div>
         <div class="builder-wrap">
           <header class="sticker-book-top">
             <button class="btn btn-icon" type="button" id="btn-builder-back" aria-label="Back">←</button>
             <div class="sticker-book-heading">
-              <h2 id="builder-title">Word Builder</h2>
-              <p class="sticker-book-sub" id="builder-sub">Tap tiles in order to build the word!</p>
+              <h2 id="builder-title">Spell It</h2>
+              <p class="sticker-book-sub" id="builder-sub">Tap letters in order to spell the word!</p>
             </div>
             <div class="sticker-book-actions">
               <span class="sticker-progress-chip" id="builder-progress-chip">0/5</span>
               <button class="btn-reset-stickers" type="button" id="btn-builder-restart" aria-label="Restart" title="Restart">↻</button>
             </div>
           </header>
-          <div class="memory-size-bar" id="builder-mode-bar" role="group" aria-label="Builder mode">
-            <button class="settings-chip active" type="button" data-bmode="zh">中文組詞</button>
-            <button class="settings-chip" type="button" data-bmode="en">English Spell</button>
+          <div class="memory-size-bar" id="builder-mode-bar" role="group" aria-label="Word length">
+            <button class="settings-chip active" type="button" data-bmode="easy">Easy · 3 letters</button>
+            <button class="settings-chip" type="button" data-bmode="big">Big · 4 letters</button>
           </div>
           <div class="builder-card" id="builder-card">
             <button class="btn btn-sound builder-say" type="button" id="btn-builder-say" aria-label="Say word">
@@ -682,8 +686,8 @@
       </div>
     </div>
 
-    <script src="content-4yo.js"></script>
-    <script src="game.js"></script>
+    <script src="content-4yo.js?v=16"></script>
+    <script src="game.js?v=16"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
